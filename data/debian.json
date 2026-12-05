@@ -1,5 +1,88 @@
 [
   {
+    "id": "DSA-6682-1",
+    "summary": "openssl - security update",
+    "modified": "2026-12-04T06:29:02.904309229Z",
+    "published": "2026-12-04T00:00:00Z",
+    "upstream": [
+      "CVE-2026-107493",
+      "CVE-2026-107494",
+      "CVE-2026-107496",
+      "CVE-2026-120666",
+      "CVE-2026-121482",
+      "CVE-2026-124709",
+      "CVE-2026-35190",
+      "CVE-2026-84785",
+      "CVE-2026-84786",
+      "CVE-2026-88822",
+      "CVE-2026-88823",
+      "CVE-2026-95691",
+      "CVE-2026-95692",
+      "DEBIAN-CVE-2026-107493",
+      "DEBIAN-CVE-2026-107494",
+      "DEBIAN-CVE-2026-107496",
+      "DEBIAN-CVE-2026-120666",
+      "DEBIAN-CVE-2026-121482",
+      "DEBIAN-CVE-2026-124709",
+      "DEBIAN-CVE-2026-35190",
+      "DEBIAN-CVE-2026-84785",
+      "DEBIAN-CVE-2026-84786",
+      "DEBIAN-CVE-2026-88822",
+      "DEBIAN-CVE-2026-88823",
+      "DEBIAN-CVE-2026-95691",
+      "DEBIAN-CVE-2026-95692"
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "openssl",
+          "ecosystem": "Debian:13",
+          "purl": "pkg:deb/debian/openssl?arch=source&distro=trixie"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "3.5.1-1",
+          "3.5.1-1+deb13u1",
+          "3.5.2-1",
+          "3.5.3-1",
+          "3.5.4-1",
+          "3.5.4-1~deb13u1",
+          "3.5.4-1~deb13u2",
+          "3.5.5-1",
+          "3.5.5-1~deb13u1",
+          "3.5.5-1~deb13u2",
+          "3.5.6-1~deb13u1",
+          "3.5.6-1~deb13u2",
+          "3.5.7-1~deb13u1",
+          "3.5.7-1~deb13u2",
+          "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1"
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/dsa-osv/DSA-6682-1.json"
+        }
+      }
+    ],
+    "schema_version": "1.9.2",
+    "_metadata": {
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "source_package": "Debian/openssl",
+      "distribution": "debian"
+    }
+  },
+  {
     "id": "DLA-4962-1",
     "summary": "nginx - security update",
     "modified": "2026-12-02T23:28:30.621022326Z",
@@ -49,7 +132,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -104,7 +187,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -193,7 +276,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -201,7 +284,7 @@
   {
     "id": "DEBIAN-CVE-2026-120666",
     "details": "Issue summary: An application that passes additional authenticated data to EVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using AES-SIV may have that data excluded from authentication, while the call still reports success.  Impact summary: Data an application intended to authenticate within a message is silently left unauthenticated. An attacker can forge the AAD in messages sent or received by such an application.  CWE: CWE-345: Insufficient Verification of Data Authenticity  Description: AES-SIV in the default provider is an AEAD mode, and EVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece of additional authenticated data (AAD) into the S2V state before the tag is computed. When an application supplies AAD after the plaintext, aes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already been computed and that state is never read again. The call returns success and leaves nothing on the error queue.  Only applications that use AES-SIV through the default provider and pass AAD in that order are exposed. The usual sequence, setting the tag and supplying AAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS implementations do not use AES-SIV this way. Other AEAD ciphers either reject late AAD or authenticate it.  A signer that supplies AAD after the plaintext produces a tag covering only the AAD sent before it, so an attacker can drop the later AAD and the message still verifies. The severity is Low because the flaw depends on an unusual call order chosen by the application.  FIPS impact: no The AES-SIV algorithms are not FIPS validated.",
-    "modified": "2026-12-03T10:00:26.424346666Z",
+    "modified": "2026-12-04T06:00:05.308714401Z",
     "published": "2026-12-01T17:17:20.363Z",
     "upstream": [
       "CVE-2026-120666"
@@ -291,6 +374,7 @@
           "3.5.0~~alpha1-1",
           "3.5.0~~beta1-1",
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -345,6 +429,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -365,27 +452,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "3.6.5-2",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1",
-          "4.0.4-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -412,6 +479,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -457,7 +525,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -653,7 +721,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -661,7 +729,7 @@
   {
     "id": "DEBIAN-CVE-2026-84785",
     "details": "Issue summary: A QUIC peer that sends many small out-of-order STREAM fragments while withholding the first byte of the stream may cause OpenSSL to buffer a large number of reassembly nodes occupying much larger memory than the actual data sent.  Impact summary: A remote peer can pin large amounts of memory on a server that accepts incoming QUIC streams, potentially exhausting memory and causing Denial of Service.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: QUIC receive flow control limits the highest byte offset a peer may reach on a stream. It does not limit how many out-of-order fragments the receiver buffers. OpenSSL allocates a reassembly node for each non-adjacent STREAM fragment and never caps the count. A peer that opens a stream and sends many one-byte fragments at increasing offsets, while withholding the first byte, makes the receiver retain one node per fragment without delivering any data.  Only applications that accept incoming streams are exposed. With the default policy, which rejects peer-initiated streams, the stream is torn down before state accumulates. Because the read side never advances past the missing prefix, the flow control window never slides and the nodes stay pinned for the life of the connection.  The per-stream window bounds the highest offset, so the memory one stream can pin is finite, but it can reach tens of megabytes and, across many streams and connections, drive memory pressure and Denial of Service. The severity is limited because the exhaustion is bounded by flow control and requires a non-default configuration.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-12-01T10:01:08.635140243Z",
+    "modified": "2026-12-04T06:00:06.526923076Z",
     "published": "2026-11-24T12:17:25.983Z",
     "upstream": [
       "CVE-2026-84785"
@@ -685,6 +753,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -705,25 +776,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -750,6 +803,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -775,13 +829,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -799,7 +855,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -974,7 +1030,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1048,7 +1104,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1118,7 +1174,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1291,7 +1347,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1464,7 +1520,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1637,7 +1693,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1810,7 +1866,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1983,7 +2039,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2117,7 +2173,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2251,7 +2307,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2424,7 +2480,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2597,7 +2653,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2861,7 +2917,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -2869,7 +2925,7 @@
   {
     "id": "DEBIAN-CVE-2026-84786",
     "details": "Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointer Dereference  Description: A DANE-enabled TLS client that supports TLSA records with at least one of the PKIX-TA(0) or PKIX-EE(1) usages alongside the DANE-TA(2) usage may crash by dereferencing a NULL pointer if the server claims a trusted CA's certificate to be its end-entity certificate and has an unusual mix of associated TLSA records.  DANE SMTP clients should not be affected since only the DANE-TA(2) and DANE-EE(3) TLSA record usages are specified applicable in SMTP.  For example, the Postfix MTA is not affected, while the Exim MTA does not at present use OpenSSL's DANE implementation.  Use of DANE in validation of RFC7250 raw public keys (RPKs) is also unaffected, as these only use DANE-EE(3) TLSA records.  Only applications that support combining the DANE PKI with a traditional PKI are potentially affected.  A DANE-enabled browser or similar, that uses OpenSSL's DANE API could be affected.  FIPS impact: no The DANE API is outside the FIPS module boundary.",
-    "modified": "2026-11-25T09:48:13.977783434Z",
+    "modified": "2026-12-04T06:00:06.970925219Z",
     "published": "2026-11-18T12:17:23.473Z",
     "upstream": [
       "CVE-2026-84786"
@@ -2959,6 +3015,7 @@
           "3.5.0~~alpha1-1",
           "3.5.0~~beta1-1",
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -2984,13 +3041,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3011,6 +3070,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -3031,25 +3093,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3076,6 +3120,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -3101,13 +3146,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3125,7 +3172,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3133,7 +3180,7 @@
   {
     "id": "DEBIAN-CVE-2026-121482",
     "details": "Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData message to an application that verifies it with CRL checking enabled can occupy a CPU core for seconds to minutes, causing Denial of Service. Applications that leave CRL checking disabled are not affected.  CWE: CWE-407: Inefficient Algorithmic Complexity  Description: With CRL checking enabled, OpenSSL compares each CRL distribution point of a certificate against the issuing distribution point of every candidate CRL. For a nameRelativeToCRLIssuer distribution point, the full name is the CRL issuer name with the relative name appended. Since the change that deferred this computation, crl_crldp_check() rebuilds that full name for each candidate CRL and frees it again.  CMS_verify() and PKCS7_verify() take both the distribution points and the candidate CRLs from the message, and this scoring runs before any signature is checked. An application is exposed only if it sets X509_V_FLAG_CRL_CHECK on the store and does not pass CMS_NOCRL or PKCS7_NOCRL; CRL checking is off by default. In TLS the CRLs come from the local store, so a peer controls only the distribution point count.  The cost grows with the product of the distribution point count, the CRL count and the issuer name length, all chosen by the message author; a few hundred kilobytes can occupy a CPU core for tens of seconds. Verification still fails as it should, with no crash, no incorrect result and no memory growth. Requiring CRL checking is what limits the severity.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-11-25T09:48:20.364753272Z",
+    "modified": "2026-12-04T06:00:05.278551245Z",
     "published": "2026-11-18T12:17:04.423Z",
     "upstream": [
       "CVE-2026-121482"
@@ -3157,6 +3204,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -3177,25 +3227,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3222,6 +3254,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -3247,13 +3280,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3271,7 +3306,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3535,7 +3570,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3543,7 +3578,7 @@
   {
     "id": "DEBIAN-CVE-2026-107494",
     "details": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames. This allows a remote malicious QUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.  Impact summary: A malicious remote QUIC peer can trigger an out-of-memory condition causing a Denial of Service.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: The earlier fix for CVE-2026-84784 was not complete. It failed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC implementation created and inserted a RETIRE_CONNECTION_ID frame for every retransmitted NEW_CONNECTION_ID frame it received and there was no limit on how many RETIRE_CONNECTION_ID frames were queued.  This issue allows a malicious remote QUIC stack to trigger an unbounded allocation of memory and eventually an out-of-memory (OOM) condition.  FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside the OpenSSL FIPS module boundary.",
-    "modified": "2026-11-25T09:48:14.264763717Z",
+    "modified": "2026-12-04T06:00:05.174042830Z",
     "published": "2026-11-18T12:17:01.347Z",
     "upstream": [
       "CVE-2026-107494"
@@ -3567,6 +3602,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -3587,25 +3625,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3632,6 +3652,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -3657,13 +3678,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3681,7 +3704,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3689,7 +3712,7 @@
   {
     "id": "DEBIAN-CVE-2026-35190",
     "details": "Issue summary: A server configured with the Suite B certificate flag through SSL_CTX_set_cert_flags() and with TLS 1.3 enabled may read past the end of a fixed group list when it processes a ClientHello whose supported_groups and key_share contain no Suite B group.  Impact summary: A remote client can send a ClientHello that makes the server read past the end of a static array. The values read are never returned to the client, so no memory is disclosed; on builds with sanitizers or hardened allocators the read may crash the process, causing Denial of Service.  CWE: CWE-125: Out-of-bounds Read  Description: When the Suite B certificate flag is set, OpenSSL restricts the accepted groups to P-256 and P-384 by substituting a fixed two-element list for the configured group list. The tuple machinery used for key-share selection was not updated for this substitution: tls1_get_group_tuples() still returns the configured tuples, which by default describe eight groups. The server-side walk in tls_parse_ctos_key_share() then advances through the two-element list using those tuple counts without checking the cumulative offset against the number of groups present.  Only applications that call SSL_CTX_set_cert_flags() with SSL_CERT_FLAG_SUITEB_128_LOS and leave TLS 1.3 enabled are affected. The openssl s_server -suiteB_128 option sets an X.509 verification parameter instead, so the stock command line server is not vulnerable. Default configurations do not reach this code.  A client that offers only groups outside the Suite B set, such as X25519, forces every tuple to be walked and the read to run past the array. The bytes read are compared against client group IDs and never sent back, so no memory is disclosed. On builds with address sanitizers or hardened allocators the read can abort the process; in ordinary release builds it reads a few bytes of adjacent constant data.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-11-19T14:00:59.797746387Z",
+    "modified": "2026-12-04T06:00:05.787095848Z",
     "published": "2026-11-17T09:17:27.560Z",
     "upstream": [
       "CVE-2026-35190"
@@ -3713,6 +3736,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -3733,25 +3759,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3778,6 +3786,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -3803,13 +3812,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3827,7 +3838,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3835,7 +3846,7 @@
   {
     "id": "DEBIAN-CVE-2026-124709",
     "details": "Issue summary: A QUIC server that rejects a stream opened by the peer may retain that stream's state for the lifetime of the connection if the peer resets the stream before the rejection is signalled, even though the peer's stream credit is returned.  Impact summary: A remote client that completes a QUIC handshake can repeatedly open and reset streams, causing server memory to grow without bound until the process runs out of memory and every connection on it is lost. This is a Denial of Service.  CWE: CWE-401: Missing Release of Memory after Effective Lifetime  Description: QUIC servers track each stream the peer opens. When the incoming stream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks the stream deleted and returns the peer's stream credit. A deleted stream is collected only once its receive part is fully drained, which for a rejected stream means the STOP_SENDING has been acknowledged. If the peer sends RESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never sent or acknowledged and the stream is never collected.  The default configuration reaches this path. Once a connection has a default stream, meaning the application has read from or written to the connection as the tutorial server does, the effective incoming stream policy rejects streams the application does not accept. Applications that set the REJECT policy explicitly are affected too.  Each retained stream costs about 300 bytes, and the peer's stream credit window paces how quickly they accumulate. A client that keeps the connection open and keeps opening and resetting streams grows server memory without bound. The severity is Low because growth is slow, needs a long-lived connection, and causes no memory corruption or disclosure.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-11-19T14:00:34.030555699Z",
+    "modified": "2026-12-04T06:00:05.277475642Z",
     "published": "2026-11-17T09:17:27.227Z",
     "upstream": [
       "CVE-2026-124709"
@@ -3859,6 +3870,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -3879,25 +3893,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3924,6 +3920,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -3949,13 +3946,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3973,7 +3972,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3981,7 +3980,7 @@
   {
     "id": "DEBIAN-CVE-2026-107493",
     "details": "Issue summary: When an application passes a stack to PEM_X509_INFO_read_bio_ex() to add entries to, and reading fails, OpenSSL frees every entry in the stack, both the old ones and any new ones, but leaves them in the stack.  Impact summary: An application that passes an existing stack to PEM_X509_INFO_read_bio_ex() and keeps using it after a failed read may use memory that was already freed. This can cause a crash or, in principle, memory corruption. Malformed PEM data can make the read fail, but only applications that pass an existing stack are affected, and OpenSSL itself does not do this.  CWE: CWE-416: Use After Free  Description: PEM_X509_INFO_read_bio_ex() reads certificates, CRLs and private keys from PEM data and adds them to a stack of X509_INFO structures. If the application passes a stack that is not NULL, the function adds the new entries to it and must leave the entries that are already there unchanged.  If reading fails, the function frees every entry in the stack. This includes the entries that were there before the call, and the entries added by the call. It does not remove these entries from the stack, so the stack keeps pointers to freed memory. The failure can happen at any point, even before any entry was added. A PEM item with invalid content is enough.  This also happens if the stack was empty: entries added before the failure are freed but stay in the stack.  An application that then reads or frees the stack will use memory that was already freed. This can crash the application or, in principle, corrupt memory.  Only applications that pass a stack that is not NULL are affected. OpenSSL itself never does this. Its own callers, including the code that TLS uses to load CA certificates, always pass NULL. When the stack is NULL, the function frees only the entries that it created itself, which is safe. We expect that very few applications pass an existing stack. An attacker can make the read fail with malformed PEM data, but cannot make an application pass an existing stack.  The same problem affects PEM_X509_INFO_read_bio(), PEM_X509_INFO_read() and PEM_X509_INFO_read_ex(), which use the same code. OpenSSL 1.1.1 and 1.0.2 have only the first two of these functions.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-11-18T06:03:16.952700528Z",
+    "modified": "2026-12-04T06:00:05.371767294Z",
     "published": "2026-11-17T09:17:25.870Z",
     "upstream": [
       "CVE-2026-107493"
@@ -4071,6 +4070,7 @@
           "3.5.0~~alpha1-1",
           "3.5.0~~beta1-1",
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -4096,13 +4096,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4123,6 +4125,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -4143,25 +4148,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4188,6 +4175,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -4213,13 +4201,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4237,7 +4227,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4245,7 +4235,7 @@
   {
     "id": "DEBIAN-CVE-2026-95692",
     "details": "Issue summary: Setting an AES-GCM-SIV IV shorter than the expected nonce length via EVP_CipherInit_ex() may trigger a heap out-of-bounds read. Supplying a longer IV is silently truncated instead of rejected.  Impact summary: An application passing a caller-supplied IV of the wrong length may crash or read beyond its buffer. Because trailing IV bytes are ignored, an attacker who knows one message and tag may forge messages under a different IV.  CWE: CWE-125: Out-of-bounds Read  Description: AES-GCM-SIV copies the caller-supplied IV or nonce into its internal state using a copy whose length is taken from the expected nonce size rather than from the length the caller actually provided. When the caller passes a shorter IV, the copy reads past the end of the caller's buffer; AddressSanitizer confirms a heap out-of-bounds read reached through EVP_CipherInit_ex() into ossl_aes_gcm_siv_init(). When the caller passes a longer IV, the implementation silently discards the trailing bytes instead of rejecting the length.  The truncation breaks the binding between the IV and the computed authentication tag. An attacker who has observed a message and its tag under one IV can produce a message and tag that verify under a different IV whose first bytes match, since the surplus bytes never influence the computation. The message itself is unchanged, so this is a failure of IV commitment rather than a classic existential forgery.  Only applications that call EVP_CipherInit_ex() (or the equivalent provider cipher initialization) with an IV length other than the standard 12 bytes for AES-GCM-SIV are affected. The severity is limited because the out-of-bounds read is small and attacker-controlled only in length, and the forgery requires an unusual IV length choice by the application.  FIPS impact: no The FIPS modules are not affected by this issue, as AES-GCM-SIV is not an approved algorithm.",
-    "modified": "2026-11-19T14:01:37.998657197Z",
+    "modified": "2026-12-04T06:00:07.351576486Z",
     "published": "2026-11-10T19:21:39.530Z",
     "upstream": [
       "CVE-2026-95692"
@@ -4269,6 +4259,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -4289,25 +4282,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4334,6 +4309,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -4359,13 +4335,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4383,7 +4361,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4391,7 +4369,7 @@
   {
     "id": "DEBIAN-CVE-2026-95691",
     "details": "Issue summary: A retransmitted QUIC CRYPTO frame can release packet storage while the TLS record layer retains a direct pointer into that storage causing use after free.  Impact summary: A malicious QUIC server can cause a heap-use-after-free read in the OpenSSL QUIC client. The server can also identify one allocator-adjacent byte through the client's protected Handshake response.  CWE: CWE-416: Use After Free  Description: During CRYPTO stream processing, a pointer into the first frame's memory on the stream is lent to the TLS handshake processing. The memory must remain stable until it is processed and released. However the processing of retransmitted CRYPTO frames could release the memory if the retransmitted frame fully overlapped the existing frame. This then causes use-after-free read when the TLS handshake processing continues.  The use-after-free read can lead to a Denial-of-Service of the client application or a minor leak of information about the heap memory contents that might be overwritten with other data, subsequently allocated by the application, to the peer.  FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside of the OpenSSL FIPS module boundary.",
-    "modified": "2026-11-19T14:01:43.627805639Z",
+    "modified": "2026-12-04T06:00:07.149180279Z",
     "published": "2026-11-10T19:21:39.377Z",
     "upstream": [
       "CVE-2026-95691"
@@ -4415,6 +4393,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -4435,25 +4416,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4480,6 +4443,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -4505,13 +4469,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4529,7 +4495,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4537,7 +4503,7 @@
   {
     "id": "DEBIAN-CVE-2026-88823",
     "details": "Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional Authenticated Data (AAD) update as a reset of all the AAD supplied so far, instead of leaving the AAD unchanged. An application that supplies its AAD in several fragments, one of which is empty, therefore produces or verifies messages whose authentication tag does not cover the AAD supplied before the empty fragment.  Impact summary: Data an application intended to authenticate alongside a message is silently left unauthenticated. An attacker can forge the AAD of such a message.  CWE: CWE-325: Missing Cryptographic Step  Description: An application passing AAD in multiple chunks of which some have zero length will have the previous AAD chunks effectively unauthenticated. Also, on context re-initialisation, the AAD was not reset, which meant that any AAD accumulated from the previous context usage were also included in the AAD of the new message.  The fix makes a zero-length AAD update a no-op and clears any accumulated AAD whenever the context is re-initialised with a key or a nonce. A re-initialisation that only changes parameters keeps the AAD.  FIPS impact: no The FIPS modules are not affected, as AES-GCM-SIV is not a FIPS approved algorithm and is implemented only in the default provider, outside the OpenSSL FIPS module boundary.",
-    "modified": "2026-11-19T14:01:41.926731797Z",
+    "modified": "2026-12-04T06:00:07.171688837Z",
     "published": "2026-11-10T19:21:34.847Z",
     "upstream": [
       "CVE-2026-88823"
@@ -4561,6 +4527,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -4581,25 +4550,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4626,6 +4577,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -4651,13 +4603,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4675,7 +4629,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4683,7 +4637,7 @@
   {
     "id": "DEBIAN-CVE-2026-88822",
     "details": "Issue summary: QUIC, when performing automated peer detection, may allow uninitialized stack data to leak into the received address which is then used as the destination for outgoing packets.  Impact summary: Applications using QUIC's automated peer detection mechanism may receive an invalid address, leading to connection loss and disclosure of uninitialized stack data to an attacker observing the outgoing network traffic.  CWE: CWE-457 (Use of Uninitialized Variable)  Description: The OpenSSL QUIC stack contains a feature in which, when using an already connected socket, it will auto-detect the peer address during the SSL handshake.  This feature uses the getpeername() function, passing a buffer of sufficient length to hold any supported address family, but passes a buffer length that is only sized such that larger addresses, such as IPv6, cannot be retrieved. The getpeername() function however, still returns the full address length, which is accepted as the valid input buffer length, leading to the address buffer containing uninitialized stack data instead of the actual peer address. The invalid peer address is then used as destination for the outgoing packets which leads to a connectivity breakage and a leakage of the uninitialized stack data to passive network observers.  FIPS impact: no The FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE as the affected protocol is not implemented in the FIPS module.",
-    "modified": "2026-11-19T14:01:41.889017060Z",
+    "modified": "2026-12-04T06:00:06.890914314Z",
     "published": "2026-11-10T19:21:34.623Z",
     "upstream": [
       "CVE-2026-88822"
@@ -4707,6 +4661,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -4727,25 +4684,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4772,6 +4711,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -4797,13 +4737,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4821,7 +4763,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4829,7 +4771,7 @@
   {
     "id": "DEBIAN-CVE-2026-107496",
     "details": "Issue summary: Encrypting a CMS message to an EC certificate whose group order is 1 may cause CMS_encrypt() or CMS_encrypt_ex() to loop indefinitely.  Impact summary: An attacker able to supply the recipient certificate to an application performing CMS encryption can cause that application to loop indefinitely, consuming CPU and resulting in Denial of Service.  CWE: CWE-835: Loop with Unreachable Exit Condition ('Infinite Loop')  Description: CMS_encrypt() and CMS_encrypt_ex() encrypt a message to one or more recipient certificates and, for an EC recipient, generate an ephemeral key in the recipient's group. If the certificate declares a group order of 1, random scalar generation can only produce zero. The key generation routine then retries without limit while waiting for a nonzero private scalar, so the call never returns.  The OpenSSL TLS and QUIC implementations do not use this path. An application is exposed only if it calls CMS_encrypt() or CMS_encrypt_ex() with a recipient certificate whose EC parameters are attacker-controlled. Certificates with normal EC group orders do not trigger the loop.  OpenSSL 4.0 and later reject unknown explicit EC groups in default builds. These versions are affected only when configured with the enable-ec_explicit_curves option.  The result is a hang that consumes a CPU core until the process is interrupted, a Denial of Service. The severity is Low because the attacker must supply the recipient certificate and the application must choose to encrypt to it; ordinary CMS encryption to trusted recipients is unaffected.  The fix makes EC key generation fail when the group has no valid nonzero private scalar, instead of retrying indefinitely.  FIPS impact: no The FIPS modules in 4.1, 4.0, 3.5 and 3.0 are not affected. The FIPS provider does not support arbitrary explicit EC domain parameters, so an order-1 group is rejected during key import before the vulnerable key generation path is reached.",
-    "modified": "2026-11-17T10:00:09.607922318Z",
+    "modified": "2026-12-04T06:00:05.223407938Z",
     "published": "2026-11-10T19:18:02.583Z",
     "upstream": [
       "CVE-2026-107496"
@@ -4919,6 +4861,7 @@
           "3.5.0~~alpha1-1",
           "3.5.0~~beta1-1",
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -4944,13 +4887,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -4971,6 +4916,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "3.5.10-1~deb13u1"
               }
             ]
           }
@@ -4991,25 +4939,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1",
-          "3.6.5-1",
-          "4.0.0-1",
-          "4.0.0~alpha1-1",
-          "4.0.0~beta1-1",
-          "4.0.1-1",
-          "4.0.2-1",
-          "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "3.5.9-1~deb13u1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -5036,6 +4966,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -5061,13 +4992,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -5085,7 +5018,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -5162,7 +5095,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -5223,7 +5156,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -5685,7 +5618,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -5818,7 +5751,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -6278,7 +6211,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -6738,7 +6671,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -7198,7 +7131,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -7658,7 +7591,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -7904,7 +7837,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -8150,7 +8083,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -8610,7 +8543,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -9070,7 +9003,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -9524,7 +9457,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -9770,7 +9703,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10016,7 +9949,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10147,7 +10080,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10278,7 +10211,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10738,7 +10671,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10990,7 +10923,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11456,7 +11389,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11587,7 +11520,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11718,7 +11651,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11847,7 +11780,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12307,7 +12240,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12761,7 +12694,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12890,7 +12823,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -13058,7 +12991,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -13187,7 +13120,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -13355,7 +13288,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -13523,7 +13456,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -13695,7 +13628,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -13751,7 +13684,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -13947,7 +13880,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -14143,7 +14076,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -14224,7 +14157,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14347,7 +14280,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14523,7 +14456,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14699,7 +14632,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14875,7 +14808,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15051,7 +14984,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15174,7 +15107,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15297,7 +15230,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15420,7 +15353,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15543,7 +15476,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15719,7 +15652,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15842,7 +15775,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15965,7 +15898,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -16141,7 +16074,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -16217,7 +16150,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -16274,7 +16207,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -16322,7 +16255,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -16412,7 +16345,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -16467,7 +16400,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -16914,7 +16847,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17152,7 +17085,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17390,7 +17323,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17835,7 +17768,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18071,7 +18004,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18514,7 +18447,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18957,7 +18890,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -19400,7 +19333,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -19572,7 +19505,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19744,7 +19677,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19865,7 +19798,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20037,7 +19970,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20158,7 +20091,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20330,7 +20263,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20502,127 +20435,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
-      "source_package": "Debian/openssl",
-      "distribution": "debian"
-    }
-  },
-  {
-    "id": "DEBIAN-CVE-2026-18798",
-    "details": "Issue summary: QUIC server may double free QRX (QUIC record layer RX) object when channel creation fails for initial packet.  Impact summary: Double free leads to heap corruption, which typically results in  termination of QUIC server process, leading to Denial of Service. There is so far no evidence that this double free is exploitable for remote code execution, thus it is considered highly improbable.  CWE: CWE-415: Double Free  Description: In order to validate initial packet, OpenSSL QUIC stack default packet handler (port_default_packet_handler()) creates a so-called QRX object. If the initial packet validates successfully with QRX object, the default packet handler proceeds to channel (connection object) creation. The QRX object used for packet validation is passed to port_bind_channel(), so it becomes part of the newly created connection. If port_bind_channel() fails, then it also frees the QRX object. Once port_bind_channel() returns, the port_default_packet_handler() detects the failure and proceeds to the error branch, where the same QRX object is freed for the second time.  The failure in port_bind_channel() function can be induced with a relatively low effort by a malformed (non RFC 9000 compliant) INITIAL packet. If the packet carries DCID (destination connection ID) which is shorter than 8 bytes, then port_bind_channel() jumps to the error path after ossl_quic_lcidm_enrol_odcid() detects that the DCID has invalid length.  FIPS impact: no The FIPS module is not affected, as the QUIC implementation is outside of the OpenSSL FIPS module boundary.",
-    "modified": "2026-09-24T08:47:29.856011796Z",
-    "published": "2026-08-25T13:17:49.813Z",
-    "upstream": [
-      "CVE-2026-18798"
-    ],
-    "references": [
-      {
-        "type": "ADVISORY",
-        "url": "https://security-tracker.debian.org/tracker/CVE-2026-18798"
-      }
-    ],
-    "affected": [
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:13",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=trixie"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.5.7-1~deb13u2"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.1-1+deb13u1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-18798.json"
-        }
-      },
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:14",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=forky"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.6.4-1"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1",
-          "3.5.7-1~deb13u2",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-18798.json"
-        }
-      }
-    ],
-    "schema_version": "1.9.0",
-    "severity": [
-      {
-        "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-      }
-    ],
-    "_metadata": {
-      "fetched_at": "2026-12-04T04:57:05.448055+00:00",
+      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
