@@ -77,7 +77,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -132,7 +132,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -187,7 +187,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -195,7 +195,7 @@
   {
     "id": "DEBIAN-CVE-2026-120667",
     "details": "Issue summary: An application that parses a maliciously crafted DER CRL, certificate or CSR from a buffer larger than 4 GiB may trigger a heap buffer overflow when OpenSSL re-encodes the item's cached encoding.  Impact summary: An attacker who supplies a crafted CRL, certificate or CSR to an application that parses untrusted DER from a buffer larger than 4 GiB causes a heap out-of-bounds write of attacker-controlled data, crashing the process: Denial of Service.  CWE: CWE-787: Out-of-bounds Write  Description: ASN1_item_i2d() encodes an item in two passes, sizing the buffer first and writing it second. For an item with a cached DER encoding, ossl_asn1_enc_restore() reports that length through an int while copying the full long. A cached encoding longer than INT_MAX is reported truncated, so the caller allocates a small buffer and the second pass copies the whole span into it.  The cache is kept for the signed parts of CRLs, certificates and CSRs. Parsing a CRL reaches it: d2i_X509_CRL() fingerprints the CRL and re-encodes that part, and a CRL inside PKCS#7 or CMS triggers it when the container is parsed. Certificates reach it at the first X509_verify() or extension-cache fingerprint, CSRs at X509_REQ_verify(). The attacker must supply a DER object whose signed part spans more than 2^32 bytes from a buffer of at least 4 GiB, on a platform with a 64-bit long. TLS, the HTTP CRL fetch, the BIO, PEM, decoder and store readers cap input below 4 GiB.  The oversized copy runs off the end of the heap mapping and the process dies. Nothing is read out of bounds or returned to the attacker, and the fixed overrun size leaves no partial overwrite to steer.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-12-03T10:00:09.999265971Z",
+    "modified": "2026-12-05T17:08:14.081644948Z",
     "published": "2026-12-01T17:17:20.510Z",
     "upstream": [
       "CVE-2026-120667"
@@ -225,6 +225,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -276,7 +277,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -284,7 +285,7 @@
   {
     "id": "DEBIAN-CVE-2026-120666",
     "details": "Issue summary: An application that passes additional authenticated data to EVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using AES-SIV may have that data excluded from authentication, while the call still reports success.  Impact summary: Data an application intended to authenticate within a message is silently left unauthenticated. An attacker can forge the AAD in messages sent or received by such an application.  CWE: CWE-345: Insufficient Verification of Data Authenticity  Description: AES-SIV in the default provider is an AEAD mode, and EVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece of additional authenticated data (AAD) into the S2V state before the tag is computed. When an application supplies AAD after the plaintext, aes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already been computed and that state is never read again. The call returns success and leaves nothing on the error queue.  Only applications that use AES-SIV through the default provider and pass AAD in that order are exposed. The usual sequence, setting the tag and supplying AAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS implementations do not use AES-SIV this way. Other AEAD ciphers either reject late AAD or authenticate it.  A signer that supplies AAD after the plaintext produces a tag covering only the AAD sent before it, so an attacker can drop the later AAD and the message still verifies. The severity is Low because the flaw depends on an unusual call order chosen by the application.  FIPS impact: no The AES-SIV algorithms are not FIPS validated.",
-    "modified": "2026-12-04T06:00:05.308714401Z",
+    "modified": "2026-12-05T16:47:27.088565618Z",
     "published": "2026-12-01T17:17:20.363Z",
     "upstream": [
       "CVE-2026-120666"
@@ -525,7 +526,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -533,7 +534,7 @@
   {
     "id": "DEBIAN-CVE-2026-135124",
     "details": "A race condition during docker cp mount setup in Docker Engine allows a malicious container to leave a read-only bind mount writable while an archive is extracted into the container. When copying files into a container, the daemon bind-mounts the container's volumes into a temporary view and applies the read-only flags afterwards, through a path inside the container's filesystem. A process in the container can change that path in between, so the flags are applied to a different mount and the intended bind mount stays writable for the duration of the copy.",
-    "modified": "2026-12-03T09:47:43.167963472Z",
+    "modified": "2026-12-05T16:48:21.302401619Z",
     "published": "2026-11-25T15:17:41.350Z",
     "upstream": [
       "CVE-2026-135124"
@@ -721,7 +722,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -729,7 +730,7 @@
   {
     "id": "DEBIAN-CVE-2026-84785",
     "details": "Issue summary: A QUIC peer that sends many small out-of-order STREAM fragments while withholding the first byte of the stream may cause OpenSSL to buffer a large number of reassembly nodes occupying much larger memory than the actual data sent.  Impact summary: A remote peer can pin large amounts of memory on a server that accepts incoming QUIC streams, potentially exhausting memory and causing Denial of Service.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: QUIC receive flow control limits the highest byte offset a peer may reach on a stream. It does not limit how many out-of-order fragments the receiver buffers. OpenSSL allocates a reassembly node for each non-adjacent STREAM fragment and never caps the count. A peer that opens a stream and sends many one-byte fragments at increasing offsets, while withholding the first byte, makes the receiver retain one node per fragment without delivering any data.  Only applications that accept incoming streams are exposed. With the default policy, which rejects peer-initiated streams, the stream is torn down before state accumulates. Because the read side never advances past the missing prefix, the flow control window never slides and the nodes stay pinned for the life of the connection.  The per-stream window bounds the highest offset, so the memory one stream can pin is finite, but it can reach tens of megabytes and, across many streams and connections, drive memory pressure and Denial of Service. The severity is limited because the exhaustion is bounded by flow control and requires a non-default configuration.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-12-04T06:00:06.526923076Z",
+    "modified": "2026-12-05T16:47:54.931896553Z",
     "published": "2026-11-24T12:17:25.983Z",
     "upstream": [
       "CVE-2026-84785"
@@ -855,7 +856,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -863,7 +864,7 @@
   {
     "id": "DEBIAN-CVE-2026-132779",
     "details": "When NGINX Plus or NGINX Open Source is configured to use TLS 1.3 early data using the ssl_early_data on directive, an attacker can use a specially crafted TLS 1.3 connection to drive an NGINX worker into a tight loop in which it repeatedly retries the same send without ever making progress. The worker continues accepting new connections and handling existing ones, but one CPU core is pinned at 100%.  Impact: System performance can degrade until the NGINX worker process is either forced to restart or is manually restarted. This vulnerability may allow an unauthenticated attacker to cause a degradation of service that can lead to a denial-of-service (DoS) on the NGINX system. There is no control plane exposure; this is a data plane issue only.  Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-12-03T09:47:35.524912810Z",
+    "modified": "2026-12-05T16:48:12.687347942Z",
     "published": "2026-11-23T16:17:28.720Z",
     "upstream": [
       "CVE-2026-132779"
@@ -1030,7 +1031,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1104,7 +1105,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1174,7 +1175,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1182,7 +1183,7 @@
   {
     "id": "DEBIAN-CVE-2026-125283",
     "details": "When NGINX Plus or NGINX Open Source is configured to use the try_files and alias directives with a map variable, certain combinations of regular expression captures in map and try_files can cause a segmentation fault in an NGINX worker process.  Impact: An attacker could leverage this vulnerability to cause an NGINX worker process to terminate unexpectedly. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-21T19:00:05.299327560Z",
+    "modified": "2026-12-05T16:48:21.470909033Z",
     "published": "2026-11-18T16:18:05.967Z",
     "upstream": [
       "CVE-2026-125283"
@@ -1347,7 +1348,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1355,7 +1356,7 @@
   {
     "id": "DEBIAN-CVE-2026-123640",
     "details": "Description When NGINX Plus or NGINX Open Source is configured with the ngx_stream_ssl_preread_module module, a specially crafted ClientHello message from an unauthenticated attacker causes forged values of the ngx_stream_ssl_preread_module variables, affecting virtual server selection. In addition, it may also cause a disagreement with a proxied server terminating the SSL/TLS connection without Transport Layer Security (TLS) 1.3 support.  Impact This vulnerability may allow an attacker to forge values of the ngx_stream_ssl_preread_module variables and bypass the NGINX systems stream routing segmentation. As a result, the attacker may be able to route the connection to a privileged or internal backend that should be unreachable and gain access to sensitive information. There is no control plane exposure; this is a data plane issue only.       Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-21T19:00:09.347570721Z",
+    "modified": "2026-12-05T16:48:09.363780175Z",
     "published": "2026-11-18T16:18:04.677Z",
     "upstream": [
       "CVE-2026-123640"
@@ -1520,7 +1521,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1528,7 +1529,7 @@
   {
     "id": "DEBIAN-CVE-2026-123634",
     "details": "This issue occurs when NGINX Plus or NGINX Open Source is configured as a proxy, the proxied server name includes variables, and a Server Side Includes (SSI) or mirror directive sends a subrequest to a location that resolves the same server name. Under these conditions, a specially crafted HTTP request may cause a use-after-free condition in a worker process. An attacker may also be able to execute code if Address Space Layout Randomization (ASLR) is disabled or the attacker can bypass ASLR.  Impact:  An attacker could leverage this vulnerability to crash the NGINX worker process, corrupt its memory, or perform remote code execution (RCE)    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-21T19:00:05.320594441Z",
+    "modified": "2026-12-05T16:48:03.067788787Z",
     "published": "2026-11-18T16:18:04.353Z",
     "upstream": [
       "CVE-2026-123634"
@@ -1693,7 +1694,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1701,7 +1702,7 @@
   {
     "id": "DEBIAN-CVE-2026-123633",
     "details": "When NGINX Plus or NGINX Open Source is configured to use HTTP/2 for client connections and proxy client requests to a backend, a specially crafted request can result in use-after-free in the worker process, if this process is running low on worker_connections. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.     Impact:    This vulnerability may allow remote attackers to cause a denial-of-service (DoS) on the NGINX system or may allow a code execution. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-21T19:00:05.434153366Z",
+    "modified": "2026-12-05T16:48:20.116775376Z",
     "published": "2026-11-18T16:18:04.207Z",
     "upstream": [
       "CVE-2026-123633"
@@ -1866,7 +1867,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1874,7 +1875,7 @@
   {
     "id": "DEBIAN-CVE-2026-123007",
     "details": "This issue affects NGINX Plus or NGINX Open Source configurations that use HTTP/2. When NGINX processes undisclosed traffic, the flow control window can exceed the allowed threshold, potentially resulting in a heap buffer overflow typically followed by an NGINX worker segmentation fault. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.  Impact: An attacker could leverage this vulnerability to crash the NGINX worker process, corrupt its memory, or potentially execute code remotely. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-21T19:00:09.096076786Z",
+    "modified": "2026-12-05T16:47:52.602841335Z",
     "published": "2026-11-18T16:18:04.047Z",
     "upstream": [
       "CVE-2026-123007"
@@ -2039,7 +2040,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2047,7 +2048,7 @@
   {
     "id": "DEBIAN-CVE-2026-121810",
     "details": "Description: This issue affects NGINX Plus and NGINX Open Source configurations that use HTTP/3. A remote, unauthenticated attacker can cause a use-after-free condition in the NGINX worker process, leading to a restart. Exploitation also depends on conditions beyond the attacker’s control. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.  Impact: This vulnerability may allow remote attackers to cause a denial-of-service (DoS) on the NGINX system or to possibly trigger a code execution. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-21T19:00:09.298439608Z",
+    "modified": "2026-12-05T16:47:55.016233977Z",
     "published": "2026-11-18T16:18:03.763Z",
     "upstream": [
       "CVE-2026-121810"
@@ -2173,7 +2174,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2181,7 +2182,7 @@
   {
     "id": "DEBIAN-CVE-2026-120967",
     "details": "When NGINX Plus or NGINX Open Source is configured to require client certificates (\"ssl_verify_client on\") in a non-default stream virtual server, a remote attacker could bypass verification of client certificates.  Impact: An attacker could leverage this vulnerability to bypass verification of client certificates. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-24T09:47:24.334657995Z",
+    "modified": "2026-12-05T16:47:49.087056270Z",
     "published": "2026-11-18T16:18:03.300Z",
     "upstream": [
       "CVE-2026-120967"
@@ -2307,7 +2308,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2315,7 +2316,7 @@
   {
     "id": "DEBIAN-CVE-2026-118899",
     "details": "When using the listen directive with the ssl parameter in the http block with TLSv1.3 enabled, an attacker can use a specially crafted TLS connection to cause an infinite loop in the NGINX worker process while reading the HTTP request body. As a result, the worker process stops accepting new connections and processing existing connections. Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.  Impact: This vulnerability allows a remote, unauthenticated attacker to cause a denial-of-service (DoS) of NGINX. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-21T19:00:09.118898415Z",
+    "modified": "2026-12-05T16:47:50.781852807Z",
     "published": "2026-11-18T16:18:00.357Z",
     "upstream": [
       "CVE-2026-118899"
@@ -2480,7 +2481,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2488,7 +2489,7 @@
   {
     "id": "DEBIAN-CVE-2026-113425",
     "details": "When NGINX Plus or NGINX Open Source is configured as a mail proxy, undisclosed traffic can cause a use-after-free in an nginx worker process. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.  Impact: A remote unauthenticated attacker may crash an nginx worker process or corrupt its memory, disrupting service. Remote code execution is a potential impact. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-21T19:00:07.943975085Z",
+    "modified": "2026-12-05T16:48:02.871125136Z",
     "published": "2026-11-18T16:17:59.493Z",
     "upstream": [
       "CVE-2026-113425"
@@ -2653,7 +2654,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2661,7 +2662,7 @@
   {
     "id": "DEBIAN-CVE-2026-95690",
     "details": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may cause OpenSSL to allocate a full message-length reassembly buffer for each buffered message, so a small amount of wire data consumes a large amount of memory.  Impact summary: A remote attacker can send a few small crafted DTLS handshake fragments to make a DTLS server or client allocate well over a megabyte of memory per connection, which may lead to memory exhaustion and Denial of Service if many connections are made.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: DTLS handshake messages can arrive out of order and fragmented, so OpenSSL buffers fragments of up to ten out-of-sequence messages until reassembly is possible. When the first fragment of a new message arrives, OpenSSL allocates a buffer sized to the full message length declared in the fragment header, plus a reassembly bitmap, instead of storing only the bytes actually received. The declared length is capped by the maximum certificate list size, 128KB by default, and that cap applies to every handshake message type rather than only to Certificate messages.  Only DTLS endpoints reach this code. TLS, QUIC and applications that do not use DTLS are unaffected. An attacker sends fragments that declare a large message length but carry almost no data, using up to ten distinct message sequence numbers.  A single connection can then hold roughly 1.4MB of buffers from about 156 bytes on the wire. Because the number of buffered messages is capped, memory exhaustion requires many connections or many peers, which is why the severity is Low.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-11-21T09:47:29.829850921Z",
+    "modified": "2026-12-05T17:09:23.085629370Z",
     "published": "2026-11-18T12:17:24.037Z",
     "upstream": [
       "CVE-2026-95690"
@@ -2751,6 +2752,7 @@
           "3.5.0~~alpha1-1",
           "3.5.0~~beta1-1",
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -2776,13 +2778,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -2810,6 +2814,7 @@
         "versions": [
           "3.5.1-1",
           "3.5.1-1+deb13u1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -2835,13 +2840,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -2868,6 +2875,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -2893,13 +2901,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -2917,7 +2927,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -2925,7 +2935,7 @@
   {
     "id": "DEBIAN-CVE-2026-84786",
     "details": "Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointer Dereference  Description: A DANE-enabled TLS client that supports TLSA records with at least one of the PKIX-TA(0) or PKIX-EE(1) usages alongside the DANE-TA(2) usage may crash by dereferencing a NULL pointer if the server claims a trusted CA's certificate to be its end-entity certificate and has an unusual mix of associated TLSA records.  DANE SMTP clients should not be affected since only the DANE-TA(2) and DANE-EE(3) TLSA record usages are specified applicable in SMTP.  For example, the Postfix MTA is not affected, while the Exim MTA does not at present use OpenSSL's DANE implementation.  Use of DANE in validation of RFC7250 raw public keys (RPKs) is also unaffected, as these only use DANE-EE(3) TLSA records.  Only applications that support combining the DANE PKI with a traditional PKI are potentially affected.  A DANE-enabled browser or similar, that uses OpenSSL's DANE API could be affected.  FIPS impact: no The DANE API is outside the FIPS module boundary.",
-    "modified": "2026-12-04T06:00:06.970925219Z",
+    "modified": "2026-12-05T16:47:38.524766599Z",
     "published": "2026-11-18T12:17:23.473Z",
     "upstream": [
       "CVE-2026-84786"
@@ -3172,7 +3182,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3180,7 +3190,7 @@
   {
     "id": "DEBIAN-CVE-2026-121482",
     "details": "Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData message to an application that verifies it with CRL checking enabled can occupy a CPU core for seconds to minutes, causing Denial of Service. Applications that leave CRL checking disabled are not affected.  CWE: CWE-407: Inefficient Algorithmic Complexity  Description: With CRL checking enabled, OpenSSL compares each CRL distribution point of a certificate against the issuing distribution point of every candidate CRL. For a nameRelativeToCRLIssuer distribution point, the full name is the CRL issuer name with the relative name appended. Since the change that deferred this computation, crl_crldp_check() rebuilds that full name for each candidate CRL and frees it again.  CMS_verify() and PKCS7_verify() take both the distribution points and the candidate CRLs from the message, and this scoring runs before any signature is checked. An application is exposed only if it sets X509_V_FLAG_CRL_CHECK on the store and does not pass CMS_NOCRL or PKCS7_NOCRL; CRL checking is off by default. In TLS the CRLs come from the local store, so a peer controls only the distribution point count.  The cost grows with the product of the distribution point count, the CRL count and the issuer name length, all chosen by the message author; a few hundred kilobytes can occupy a CPU core for tens of seconds. Verification still fails as it should, with no crash, no incorrect result and no memory growth. Requiring CRL checking is what limits the severity.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-12-04T06:00:05.278551245Z",
+    "modified": "2026-12-05T16:47:56.389409294Z",
     "published": "2026-11-18T12:17:04.423Z",
     "upstream": [
       "CVE-2026-121482"
@@ -3306,7 +3316,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3314,7 +3324,7 @@
   {
     "id": "DEBIAN-CVE-2026-121481",
     "details": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX may overflow the calculation of the encoded output size and write past the end of the caller-supplied output buffer.  Impact summary: No path by which an attacker can trigger this has been identified. An application that passes an input length near INT_MAX to EVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting its own memory, but it must itself supply such a length.  CWE: CWE-190: Integer Overflow or Wraparound  Description: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied length into an output buffer that the caller allocates. The caller is expected to reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the arithmetic that computes the encoded length overflows a signed integer, so the function writes more data than the documented output size. The result is a heap buffer overflow in the calling process.  Reaching this requires an application to pass an input length near INT_MAX to EVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode buffers of that size, and the command line tools cannot practically be made to do so: the limits on reading a proxy password from a file and on bignum sizes prevent it. An application that accepts an attacker-controlled length and forwards it to EVP_EncodeBlock() without its own bound check is exposed.  The severity is Low because no attacker-controlled path to the overflow is known. The caller must already hold a buffer of about two gigabytes before the defect can be reached.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-11-26T09:47:37.490350921Z",
+    "modified": "2026-12-05T17:06:56.568148984Z",
     "published": "2026-11-18T12:17:04.313Z",
     "upstream": [
       "CVE-2026-121481"
@@ -3404,6 +3414,7 @@
           "3.5.0~~alpha1-1",
           "3.5.0~~beta1-1",
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -3429,13 +3440,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3463,6 +3476,7 @@
         "versions": [
           "3.5.1-1",
           "3.5.1-1+deb13u1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -3488,13 +3502,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3521,6 +3537,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -3546,13 +3563,15 @@
           "3.6.3-1",
           "3.6.4-1",
           "3.6.5-1",
+          "3.6.5-2",
           "4.0.0-1",
           "4.0.0~alpha1-1",
           "4.0.0~beta1-1",
           "4.0.1-1",
           "4.0.2-1",
           "4.0.3+really4.1.0-1",
-          "4.0.3-1"
+          "4.0.3-1",
+          "4.0.4-1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -3570,7 +3589,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3578,7 +3597,7 @@
   {
     "id": "DEBIAN-CVE-2026-107494",
     "details": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames. This allows a remote malicious QUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.  Impact summary: A malicious remote QUIC peer can trigger an out-of-memory condition causing a Denial of Service.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: The earlier fix for CVE-2026-84784 was not complete. It failed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC implementation created and inserted a RETIRE_CONNECTION_ID frame for every retransmitted NEW_CONNECTION_ID frame it received and there was no limit on how many RETIRE_CONNECTION_ID frames were queued.  This issue allows a malicious remote QUIC stack to trigger an unbounded allocation of memory and eventually an out-of-memory (OOM) condition.  FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside the OpenSSL FIPS module boundary.",
-    "modified": "2026-12-04T06:00:05.174042830Z",
+    "modified": "2026-12-05T16:47:27.649052243Z",
     "published": "2026-11-18T12:17:01.347Z",
     "upstream": [
       "CVE-2026-107494"
@@ -3704,7 +3723,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3712,7 +3731,7 @@
   {
     "id": "DEBIAN-CVE-2026-35190",
     "details": "Issue summary: A server configured with the Suite B certificate flag through SSL_CTX_set_cert_flags() and with TLS 1.3 enabled may read past the end of a fixed group list when it processes a ClientHello whose supported_groups and key_share contain no Suite B group.  Impact summary: A remote client can send a ClientHello that makes the server read past the end of a static array. The values read are never returned to the client, so no memory is disclosed; on builds with sanitizers or hardened allocators the read may crash the process, causing Denial of Service.  CWE: CWE-125: Out-of-bounds Read  Description: When the Suite B certificate flag is set, OpenSSL restricts the accepted groups to P-256 and P-384 by substituting a fixed two-element list for the configured group list. The tuple machinery used for key-share selection was not updated for this substitution: tls1_get_group_tuples() still returns the configured tuples, which by default describe eight groups. The server-side walk in tls_parse_ctos_key_share() then advances through the two-element list using those tuple counts without checking the cumulative offset against the number of groups present.  Only applications that call SSL_CTX_set_cert_flags() with SSL_CERT_FLAG_SUITEB_128_LOS and leave TLS 1.3 enabled are affected. The openssl s_server -suiteB_128 option sets an X.509 verification parameter instead, so the stock command line server is not vulnerable. Default configurations do not reach this code.  A client that offers only groups outside the Suite B set, such as X25519, forces every tuple to be walked and the read to run past the array. The bytes read are compared against client group IDs and never sent back, so no memory is disclosed. On builds with address sanitizers or hardened allocators the read can abort the process; in ordinary release builds it reads a few bytes of adjacent constant data.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-12-04T06:00:05.787095848Z",
+    "modified": "2026-12-05T16:48:12.691434839Z",
     "published": "2026-11-17T09:17:27.560Z",
     "upstream": [
       "CVE-2026-35190"
@@ -3838,7 +3857,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3846,7 +3865,7 @@
   {
     "id": "DEBIAN-CVE-2026-124709",
     "details": "Issue summary: A QUIC server that rejects a stream opened by the peer may retain that stream's state for the lifetime of the connection if the peer resets the stream before the rejection is signalled, even though the peer's stream credit is returned.  Impact summary: A remote client that completes a QUIC handshake can repeatedly open and reset streams, causing server memory to grow without bound until the process runs out of memory and every connection on it is lost. This is a Denial of Service.  CWE: CWE-401: Missing Release of Memory after Effective Lifetime  Description: QUIC servers track each stream the peer opens. When the incoming stream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks the stream deleted and returns the peer's stream credit. A deleted stream is collected only once its receive part is fully drained, which for a rejected stream means the STOP_SENDING has been acknowledged. If the peer sends RESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never sent or acknowledged and the stream is never collected.  The default configuration reaches this path. Once a connection has a default stream, meaning the application has read from or written to the connection as the tutorial server does, the effective incoming stream policy rejects streams the application does not accept. Applications that set the REJECT policy explicitly are affected too.  Each retained stream costs about 300 bytes, and the peer's stream credit window paces how quickly they accumulate. A client that keeps the connection open and keeps opening and resetting streams grows server memory without bound. The severity is Low because growth is slow, needs a long-lived connection, and causes no memory corruption or disclosure.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-12-04T06:00:05.277475642Z",
+    "modified": "2026-12-05T16:47:31.699166261Z",
     "published": "2026-11-17T09:17:27.227Z",
     "upstream": [
       "CVE-2026-124709"
@@ -3972,7 +3991,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -3980,7 +3999,7 @@
   {
     "id": "DEBIAN-CVE-2026-107493",
     "details": "Issue summary: When an application passes a stack to PEM_X509_INFO_read_bio_ex() to add entries to, and reading fails, OpenSSL frees every entry in the stack, both the old ones and any new ones, but leaves them in the stack.  Impact summary: An application that passes an existing stack to PEM_X509_INFO_read_bio_ex() and keeps using it after a failed read may use memory that was already freed. This can cause a crash or, in principle, memory corruption. Malformed PEM data can make the read fail, but only applications that pass an existing stack are affected, and OpenSSL itself does not do this.  CWE: CWE-416: Use After Free  Description: PEM_X509_INFO_read_bio_ex() reads certificates, CRLs and private keys from PEM data and adds them to a stack of X509_INFO structures. If the application passes a stack that is not NULL, the function adds the new entries to it and must leave the entries that are already there unchanged.  If reading fails, the function frees every entry in the stack. This includes the entries that were there before the call, and the entries added by the call. It does not remove these entries from the stack, so the stack keeps pointers to freed memory. The failure can happen at any point, even before any entry was added. A PEM item with invalid content is enough.  This also happens if the stack was empty: entries added before the failure are freed but stay in the stack.  An application that then reads or frees the stack will use memory that was already freed. This can crash the application or, in principle, corrupt memory.  Only applications that pass a stack that is not NULL are affected. OpenSSL itself never does this. Its own callers, including the code that TLS uses to load CA certificates, always pass NULL. When the stack is NULL, the function frees only the entries that it created itself, which is safe. We expect that very few applications pass an existing stack. An attacker can make the read fail with malformed PEM data, but cannot make an application pass an existing stack.  The same problem affects PEM_X509_INFO_read_bio(), PEM_X509_INFO_read() and PEM_X509_INFO_read_ex(), which use the same code. OpenSSL 1.1.1 and 1.0.2 have only the first two of these functions.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-12-04T06:00:05.371767294Z",
+    "modified": "2026-12-05T16:47:56.217368382Z",
     "published": "2026-11-17T09:17:25.870Z",
     "upstream": [
       "CVE-2026-107493"
@@ -4227,7 +4246,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4235,7 +4254,7 @@
   {
     "id": "DEBIAN-CVE-2026-95692",
     "details": "Issue summary: Setting an AES-GCM-SIV IV shorter than the expected nonce length via EVP_CipherInit_ex() may trigger a heap out-of-bounds read. Supplying a longer IV is silently truncated instead of rejected.  Impact summary: An application passing a caller-supplied IV of the wrong length may crash or read beyond its buffer. Because trailing IV bytes are ignored, an attacker who knows one message and tag may forge messages under a different IV.  CWE: CWE-125: Out-of-bounds Read  Description: AES-GCM-SIV copies the caller-supplied IV or nonce into its internal state using a copy whose length is taken from the expected nonce size rather than from the length the caller actually provided. When the caller passes a shorter IV, the copy reads past the end of the caller's buffer; AddressSanitizer confirms a heap out-of-bounds read reached through EVP_CipherInit_ex() into ossl_aes_gcm_siv_init(). When the caller passes a longer IV, the implementation silently discards the trailing bytes instead of rejecting the length.  The truncation breaks the binding between the IV and the computed authentication tag. An attacker who has observed a message and its tag under one IV can produce a message and tag that verify under a different IV whose first bytes match, since the surplus bytes never influence the computation. The message itself is unchanged, so this is a failure of IV commitment rather than a classic existential forgery.  Only applications that call EVP_CipherInit_ex() (or the equivalent provider cipher initialization) with an IV length other than the standard 12 bytes for AES-GCM-SIV are affected. The severity is limited because the out-of-bounds read is small and attacker-controlled only in length, and the forgery requires an unusual IV length choice by the application.  FIPS impact: no The FIPS modules are not affected by this issue, as AES-GCM-SIV is not an approved algorithm.",
-    "modified": "2026-12-04T06:00:07.351576486Z",
+    "modified": "2026-12-05T16:47:47.226613269Z",
     "published": "2026-11-10T19:21:39.530Z",
     "upstream": [
       "CVE-2026-95692"
@@ -4361,7 +4380,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4369,7 +4388,7 @@
   {
     "id": "DEBIAN-CVE-2026-95691",
     "details": "Issue summary: A retransmitted QUIC CRYPTO frame can release packet storage while the TLS record layer retains a direct pointer into that storage causing use after free.  Impact summary: A malicious QUIC server can cause a heap-use-after-free read in the OpenSSL QUIC client. The server can also identify one allocator-adjacent byte through the client's protected Handshake response.  CWE: CWE-416: Use After Free  Description: During CRYPTO stream processing, a pointer into the first frame's memory on the stream is lent to the TLS handshake processing. The memory must remain stable until it is processed and released. However the processing of retransmitted CRYPTO frames could release the memory if the retransmitted frame fully overlapped the existing frame. This then causes use-after-free read when the TLS handshake processing continues.  The use-after-free read can lead to a Denial-of-Service of the client application or a minor leak of information about the heap memory contents that might be overwritten with other data, subsequently allocated by the application, to the peer.  FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside of the OpenSSL FIPS module boundary.",
-    "modified": "2026-12-04T06:00:07.149180279Z",
+    "modified": "2026-12-05T16:47:35.629175765Z",
     "published": "2026-11-10T19:21:39.377Z",
     "upstream": [
       "CVE-2026-95691"
@@ -4495,7 +4514,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4503,7 +4522,7 @@
   {
     "id": "DEBIAN-CVE-2026-88823",
     "details": "Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional Authenticated Data (AAD) update as a reset of all the AAD supplied so far, instead of leaving the AAD unchanged. An application that supplies its AAD in several fragments, one of which is empty, therefore produces or verifies messages whose authentication tag does not cover the AAD supplied before the empty fragment.  Impact summary: Data an application intended to authenticate alongside a message is silently left unauthenticated. An attacker can forge the AAD of such a message.  CWE: CWE-325: Missing Cryptographic Step  Description: An application passing AAD in multiple chunks of which some have zero length will have the previous AAD chunks effectively unauthenticated. Also, on context re-initialisation, the AAD was not reset, which meant that any AAD accumulated from the previous context usage were also included in the AAD of the new message.  The fix makes a zero-length AAD update a no-op and clears any accumulated AAD whenever the context is re-initialised with a key or a nonce. A re-initialisation that only changes parameters keeps the AAD.  FIPS impact: no The FIPS modules are not affected, as AES-GCM-SIV is not a FIPS approved algorithm and is implemented only in the default provider, outside the OpenSSL FIPS module boundary.",
-    "modified": "2026-12-04T06:00:07.171688837Z",
+    "modified": "2026-12-05T16:47:21.841644121Z",
     "published": "2026-11-10T19:21:34.847Z",
     "upstream": [
       "CVE-2026-88823"
@@ -4629,7 +4648,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4637,7 +4656,7 @@
   {
     "id": "DEBIAN-CVE-2026-88822",
     "details": "Issue summary: QUIC, when performing automated peer detection, may allow uninitialized stack data to leak into the received address which is then used as the destination for outgoing packets.  Impact summary: Applications using QUIC's automated peer detection mechanism may receive an invalid address, leading to connection loss and disclosure of uninitialized stack data to an attacker observing the outgoing network traffic.  CWE: CWE-457 (Use of Uninitialized Variable)  Description: The OpenSSL QUIC stack contains a feature in which, when using an already connected socket, it will auto-detect the peer address during the SSL handshake.  This feature uses the getpeername() function, passing a buffer of sufficient length to hold any supported address family, but passes a buffer length that is only sized such that larger addresses, such as IPv6, cannot be retrieved. The getpeername() function however, still returns the full address length, which is accepted as the valid input buffer length, leading to the address buffer containing uninitialized stack data instead of the actual peer address. The invalid peer address is then used as destination for the outgoing packets which leads to a connectivity breakage and a leakage of the uninitialized stack data to passive network observers.  FIPS impact: no The FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE as the affected protocol is not implemented in the FIPS module.",
-    "modified": "2026-12-04T06:00:06.890914314Z",
+    "modified": "2026-12-05T16:48:11.412245709Z",
     "published": "2026-11-10T19:21:34.623Z",
     "upstream": [
       "CVE-2026-88822"
@@ -4763,7 +4782,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -4771,7 +4790,7 @@
   {
     "id": "DEBIAN-CVE-2026-107496",
     "details": "Issue summary: Encrypting a CMS message to an EC certificate whose group order is 1 may cause CMS_encrypt() or CMS_encrypt_ex() to loop indefinitely.  Impact summary: An attacker able to supply the recipient certificate to an application performing CMS encryption can cause that application to loop indefinitely, consuming CPU and resulting in Denial of Service.  CWE: CWE-835: Loop with Unreachable Exit Condition ('Infinite Loop')  Description: CMS_encrypt() and CMS_encrypt_ex() encrypt a message to one or more recipient certificates and, for an EC recipient, generate an ephemeral key in the recipient's group. If the certificate declares a group order of 1, random scalar generation can only produce zero. The key generation routine then retries without limit while waiting for a nonzero private scalar, so the call never returns.  The OpenSSL TLS and QUIC implementations do not use this path. An application is exposed only if it calls CMS_encrypt() or CMS_encrypt_ex() with a recipient certificate whose EC parameters are attacker-controlled. Certificates with normal EC group orders do not trigger the loop.  OpenSSL 4.0 and later reject unknown explicit EC groups in default builds. These versions are affected only when configured with the enable-ec_explicit_curves option.  The result is a hang that consumes a CPU core until the process is interrupted, a Denial of Service. The severity is Low because the attacker must supply the recipient certificate and the application must choose to encrypt to it; ordinary CMS encryption to trusted recipients is unaffected.  The fix makes EC key generation fail when the group has no valid nonzero private scalar, instead of retrying indefinitely.  FIPS impact: no The FIPS modules in 4.1, 4.0, 3.5 and 3.0 are not affected. The FIPS provider does not support arbitrary explicit EC domain parameters, so an order-1 group is rejected during key import before the vulnerable key generation path is reached.",
-    "modified": "2026-12-04T06:00:05.223407938Z",
+    "modified": "2026-12-05T16:47:34.721027899Z",
     "published": "2026-11-10T19:18:02.583Z",
     "upstream": [
       "CVE-2026-107496"
@@ -5018,7 +5037,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -5095,7 +5114,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -5156,7 +5175,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -5164,7 +5183,7 @@
   {
     "id": "DEBIAN-CVE-2026-94266",
     "details": "libcurl could accidentally return a URL for `curl_easy_getinfo()`'s `CURLINFO_EFFECTIVE_URL` option containing credentials, even though neither the URL provided to libcurl nor the redirected URL did.",
-    "modified": "2026-11-16T11:00:17.728265088Z",
+    "modified": "2026-12-05T17:09:22.660395124Z",
     "published": "2026-10-20T21:17:22.290Z",
     "upstream": [
       "CVE-2026-94266"
@@ -5333,12 +5352,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -5491,12 +5517,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -5618,7 +5651,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -5626,7 +5659,7 @@
   {
     "id": "DEBIAN-CVE-2026-94265",
     "details": "When processing an HTTP redirect to a URL containing userinfo (a `username:password` component), curl might erroneously retain and re-transmit the original host's HTTP Negotiate authentication state. Consequently, a malicious server can trigger a redirect containing arbitrary userinfo to force curl to send a freshly minted Kerberos ticket—generated using the ambient identity of the client process to an untrusted third-party host, effectively bypassing the domain-scoping restrictions normally enforced by the absence of `--location-trusted`.",
-    "modified": "2026-11-16T11:00:17.517246413Z",
+    "modified": "2026-12-05T16:48:18.221002259Z",
     "published": "2026-10-20T21:17:22.183Z",
     "upstream": [
       "CVE-2026-94265"
@@ -5751,7 +5784,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -5759,7 +5792,7 @@
   {
     "id": "DEBIAN-CVE-2026-92391",
     "details": "A deeply nested multipart MIME structure constructed via the public API causes a stack overflow in libcurl during normal cleanup operations. An excessive recursion depth within `curl_mime_free` leads to unbounded stack frame allocation during structure traversal, ultimately crashing the host process.",
-    "modified": "2026-11-16T11:00:11.995835700Z",
+    "modified": "2026-12-05T17:09:21.206944105Z",
     "published": "2026-10-20T21:17:21.920Z",
     "upstream": [
       "CVE-2026-92391"
@@ -5928,12 +5961,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -6086,12 +6126,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -6211,7 +6258,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -6219,7 +6266,7 @@
   {
     "id": "DEBIAN-CVE-2026-92390",
     "details": "When invoked with `--remote-header-name` (`-J`), curl fails to preserve its documented anti-clobbering protection if an intermediate 103 Early Hints response precedes the final HTTP response, or if an `ETag` header is processed before `Content-Disposition` under `--etag-save`. This flaw allows an HTTP(S) server to overwrite an existing local file specified in the `Content-Disposition` header despite the presence of the `-J` non-overwrite constraint.",
-    "modified": "2026-11-16T11:00:13.080148474Z",
+    "modified": "2026-12-05T17:09:21.345234909Z",
     "published": "2026-10-20T21:17:21.703Z",
     "upstream": [
       "CVE-2026-92390"
@@ -6388,12 +6435,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -6546,12 +6600,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -6671,7 +6732,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -6679,7 +6740,7 @@
   {
     "id": "DEBIAN-CVE-2026-92389",
     "details": "libcurl's TFTP state machine fails to validate state transitions against the requested transfer direction, accepting opening server responses for both reads and writes interchangeably. A malicious TFTP server can respond to a download request in a way that forces the client into transmit mode, prompting libcurl to consume and transmit data from the handle's persistent `CURLOPT_READDATA` pointer - including data remaining from unrelated prior operations, such as an HTTP POST request executed on a reused handle.",
-    "modified": "2026-11-16T11:00:13.053123426Z",
+    "modified": "2026-12-05T17:09:21.271256371Z",
     "published": "2026-10-20T21:17:21.457Z",
     "upstream": [
       "CVE-2026-92389"
@@ -6848,12 +6909,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -7006,12 +7074,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -7131,7 +7206,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -7139,7 +7214,7 @@
   {
     "id": "DEBIAN-CVE-2026-92388",
     "details": "When an FTP wildcard `LIST` operation fails, libcurl omits the restoration path meant for successful listings, leaving the write callback set to the internal listing parser and the write callback data pointing directly to the easy handle. Subsequent reuse of this handle triggers an immediate crash, and cloning it via `curl_easy_duphandle()` copies this corrupted state into the duplicate. If the original handle is subsequently freed, executing a transfer on the cloned handle causes a heap use-after-free read against the dangling handle reference; alternatively, reusing the original or cloned handle while changing only  `CURLOPT_WRITEDATA` (and omitting `CURLOPT_WRITEFUNCTION`) results in type confusion, forcing the internal parser to interpret incoming server response bytes into memory at the application-supplied write data pointer.",
-    "modified": "2026-11-16T11:00:13.059437685Z",
+    "modified": "2026-12-05T17:04:30.727659388Z",
     "published": "2026-10-20T21:17:21.243Z",
     "upstream": [
       "CVE-2026-92388"
@@ -7308,12 +7383,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -7466,12 +7548,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -7591,7 +7680,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -7599,7 +7688,7 @@
   {
     "id": "DEBIAN-CVE-2026-92387",
     "details": "By permanently omitting the final control-response line, a malicious FTP, IMAP, POP3, or SMTP server can exploit libcurl and completely bypass its configured transfer timeout mechanism, indefinitely blocking all concurrent transfers bound to the same multi-handle.",
-    "modified": "2026-11-16T11:00:11.935355951Z",
+    "modified": "2026-12-05T17:07:17.802726364Z",
     "published": "2026-10-20T21:17:21.133Z",
     "upstream": [
       "CVE-2026-92387"
@@ -7712,12 +7801,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -7837,7 +7933,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -7845,7 +7941,7 @@
   {
     "id": "DEBIAN-CVE-2026-92386",
     "details": "When writing a long cookie name and value to a Netscape cookie jar, a remote HTTP server can make `curl` write a record that exceeds its line-length parsing limit. Consequently, any subsequent `curl` invocation reading from that same cookie jar using `--cookie` silently aborts parsing prematurely upon encountering the too long line, ignoring all subsequent valid cookies in the file.",
-    "modified": "2026-11-16T11:00:11.940403754Z",
+    "modified": "2026-12-05T17:04:30.680033534Z",
     "published": "2026-10-20T21:17:21.017Z",
     "upstream": [
       "CVE-2026-92386"
@@ -7958,12 +8054,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -8083,7 +8186,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -8091,7 +8194,7 @@
   {
     "id": "DEBIAN-CVE-2026-87866",
     "details": "When built with wolfSSL, curl can successfully validate a pinned public key hash against a key the TLS peer does not possess. During the TLS handshake, wolfSSL validates the connection, but curl's subsequent re-parsing of the same certificate - tricked by a manipulated validity length field - extracts and matches a different embedded key, incorrectly authorizing the pinned public key.",
-    "modified": "2026-11-16T11:00:17.119439235Z",
+    "modified": "2026-12-05T17:09:17.610955703Z",
     "published": "2026-10-20T21:17:20.833Z",
     "upstream": [
       "CVE-2026-87866"
@@ -8260,12 +8363,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -8418,12 +8528,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "unimportant"
@@ -8543,7 +8660,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -8551,7 +8668,7 @@
   {
     "id": "DEBIAN-CVE-2026-87865",
     "details": "When libcurl uses libssh2 with a hashed `known_hosts` file, an unrelated initial entry can cause host key validation to report a key *mismatch* as a *missing* key to the `CURLOPT_SSH_KEYFUNCTION` callback.",
-    "modified": "2026-11-16T11:00:17.123707846Z",
+    "modified": "2026-12-05T17:09:17.609260884Z",
     "published": "2026-10-20T21:17:20.693Z",
     "upstream": [
       "CVE-2026-87865"
@@ -8720,12 +8837,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -8878,12 +9002,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -9003,7 +9134,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -9011,7 +9142,7 @@
   {
     "id": "DEBIAN-CVE-2026-87864",
     "details": "Enabling `CURLOPT_CRLF` causes curl to advertise the raw input byte count in the `IMAP APPEND {N}` literal while transmitting line-ending expanded data. The server reads only $N$ bytes for the payload, causing the remaining overflow bytes to be interpreted and executed as pipelined IMAP commands within the authenticated session.",
-    "modified": "2026-10-31T10:02:11.189688799Z",
+    "modified": "2026-12-05T17:09:17.680105825Z",
     "published": "2026-10-20T21:17:20.497Z",
     "upstream": [
       "CVE-2026-87864"
@@ -9178,12 +9309,21 @@
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
           "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -9334,12 +9474,21 @@
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
           "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -9457,7 +9606,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -9465,7 +9614,7 @@
   {
     "id": "DEBIAN-CVE-2026-87863",
     "details": "An authenticated HTTPS origin can supply an HSTS `max-age` value that the parser accepts, but time serialization later fails to process. On 64-bit systems, extreme max-age values compute an absolute expiry within standard time integer limits that exceeds calendar time structure bounds. During cache saves, the original HSTS file is truncated before writing a temporary replacement; when serialization fails, the temporary file is deleted, leaving an empty or partial cache. Because the save error is silently ignored during cleanup, curl exits successfully despite the data loss.",
-    "modified": "2026-11-16T11:00:11.709687479Z",
+    "modified": "2026-12-05T17:09:17.509205571Z",
     "published": "2026-10-20T21:17:20.380Z",
     "upstream": [
       "CVE-2026-87863"
@@ -9578,12 +9727,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -9703,7 +9859,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -9711,7 +9867,7 @@
   {
     "id": "DEBIAN-CVE-2026-87862",
     "details": "Importing a `includeSubDomains` parent HSTS entry before a longer-lived child entry, silently drops the child. Consequently, when the parent expires, the child's valid HSTS policy is lost, causing curl to issue unencrypted HTTP requests rather than upgrading to HTTPS.",
-    "modified": "2026-11-16T11:00:11.706826612Z",
+    "modified": "2026-12-05T17:09:17.410442068Z",
     "published": "2026-10-20T21:17:20.270Z",
     "upstream": [
       "CVE-2026-87862"
@@ -9824,12 +9980,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -9949,7 +10112,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -9957,7 +10120,7 @@
   {
     "id": "DEBIAN-CVE-2026-87861",
     "details": "When using ambient user credentials, an HTTP request directed to one origin may be dispatched over a connection previously authenticated via Negotiate for a different origin, leaving the request's intended credentials unused.",
-    "modified": "2026-11-16T11:00:11.650569742Z",
+    "modified": "2026-12-05T16:47:51.921638055Z",
     "published": "2026-10-20T21:17:20.167Z",
     "upstream": [
       "CVE-2026-87861"
@@ -10080,7 +10243,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10088,7 +10251,7 @@
   {
     "id": "DEBIAN-CVE-2026-86415",
     "details": "libcurl's connection cache match function never considers the automatic client certificate option, so a cached, already authenticated Schannel connection can be handed to a transfer that got redirected to a different origin, even though the code explicitly switched off the auto client cert option for that transfer to prevent exactly this.",
-    "modified": "2026-11-16T11:00:16.871285346Z",
+    "modified": "2026-12-05T16:47:58.365485147Z",
     "published": "2026-10-20T21:17:20.067Z",
     "upstream": [
       "CVE-2026-86415"
@@ -10211,7 +10374,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10219,7 +10382,7 @@
   {
     "id": "DEBIAN-CVE-2026-86414",
     "details": "An HTTP proxy can trick libcurl into sending the origin's credentials (Basic password, or a Negotiate/Kerberos ticket) to the proxy itself, by answering the `CONNECT` tunnel request with 401 `WWW-Authenticate:` instead of the expected 407 `Proxy-Authenticate:`.",
-    "modified": "2026-11-16T11:00:16.576991992Z",
+    "modified": "2026-12-05T17:09:16.469976686Z",
     "published": "2026-10-20T21:17:19.947Z",
     "upstream": [
       "CVE-2026-86414"
@@ -10388,12 +10551,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -10546,12 +10716,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -10671,7 +10848,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10679,7 +10856,7 @@
   {
     "id": "DEBIAN-CVE-2026-107929",
     "details": "When `CURLOPT_INTERFACE` (or the command line tool's `--interface` option) is set with one of the documented prefixes (`if!`, `host!`, `ifhost!`), that binding is not part of the connection reuse key, so a later transfer asking for a different source can silently reuse an existing connection and go out from the earlier transfer's source address",
-    "modified": "2026-11-16T11:00:05.537428974Z",
+    "modified": "2026-12-05T17:08:02.318381346Z",
     "published": "2026-10-20T21:17:15.593Z",
     "upstream": [
       "CVE-2026-107929"
@@ -10792,12 +10969,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -10923,7 +11107,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10931,7 +11115,7 @@
   {
     "id": "DEBIAN-CVE-2026-107928",
     "details": "When curl is built with GnuTLS, a malicious WebSocket server can make curl send memory past its send buffer. This is due to an out of bounds read following when `gnutls_record_send()` returns a number of bytes sent **greater than the number of bytes it was given to send**. GnuTLS does that after a blocked send.",
-    "modified": "2026-11-16T11:00:06.551523132Z",
+    "modified": "2026-12-05T17:08:02.241601272Z",
     "published": "2026-10-20T21:17:15.470Z",
     "upstream": [
       "CVE-2026-107928"
@@ -11100,12 +11284,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -11258,12 +11449,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -11389,7 +11587,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11397,7 +11595,7 @@
   {
     "id": "DEBIAN-CVE-2026-86413",
     "details": "When using an *ambient user* in a first transfer doing Negotiate authentication and asked to follow redirects, curl could pass on its credential details to an unrelated second origin when asked to redirect there.",
-    "modified": "2026-11-16T11:00:16.614751824Z",
+    "modified": "2026-12-05T16:47:25.717891171Z",
     "published": "2026-10-20T20:17:25.787Z",
     "upstream": [
       "CVE-2026-86413"
@@ -11520,7 +11718,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11528,7 +11726,7 @@
   {
     "id": "DEBIAN-CVE-2026-86412",
     "details": "A remote HTTP server can set a cookie that curl accepts and writes to a Netscape cookie jar but cannot reload. On the next invocation using the same path for `--cookie` and `--cookie-jar`, curl fails before connecting, then the cleanup procedure replaces the jar with an empty file, deleting cookies for unrelated domains.",
-    "modified": "2026-11-16T11:00:16.466768010Z",
+    "modified": "2026-12-05T16:47:26.033495461Z",
     "published": "2026-10-20T20:17:25.667Z",
     "upstream": [
       "CVE-2026-86412"
@@ -11651,7 +11849,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11659,7 +11857,7 @@
   {
     "id": "DEBIAN-CVE-2026-86411",
     "details": "An `ftp://` transfer configured with `CURLUSESSL_NONE` can reuse a pooled FTP control connection that a previous easy handle upgraded with `STARTTLS` and authenticated using a client certificate. The second handle performs neither a new TLS handshake nor a new FTP login, so the server continues to authorize it under the first handle's certificate identity.",
-    "modified": "2026-10-30T10:00:31.323679625Z",
+    "modified": "2026-12-05T16:48:17.665730663Z",
     "published": "2026-10-20T20:17:25.533Z",
     "upstream": [
       "CVE-2026-86411"
@@ -11780,7 +11978,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11788,7 +11986,7 @@
   {
     "id": "DEBIAN-CVE-2026-86410",
     "details": "A flaw in the curl command line tool's logic makes it only set SSH host verification options when interacting directly using SFTP or SCP, and not as a result of following a redirect.",
-    "modified": "2026-11-16T11:00:16.584091339Z",
+    "modified": "2026-12-05T17:09:16.360056355Z",
     "published": "2026-10-20T20:17:25.380Z",
     "upstream": [
       "CVE-2026-86410"
@@ -11957,12 +12155,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -12115,12 +12320,19 @@
           "8.23.0-1",
           "8.23.0-2",
           "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -12240,7 +12452,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12248,7 +12460,7 @@
   {
     "id": "DEBIAN-CVE-2026-86409",
     "details": "Setting `CURLOPT_AWS_SIGV4` to NULL but does not disable SigV4 authentication, contrary to expectations and documentation. A subsequent transfer on the same handle still sends an `Authorization: AWS4-HMAC-SHA256` header to whatever URL isset next, leaking state information.",
-    "modified": "2026-10-30T10:00:31.068555344Z",
+    "modified": "2026-12-05T17:09:16.383551544Z",
     "published": "2026-10-20T20:17:25.223Z",
     "upstream": [
       "CVE-2026-86409"
@@ -12415,12 +12627,21 @@
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
           "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
           "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -12571,12 +12792,21 @@
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
           "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
           "8.23.0~rc3-1",
-          "8.23.0~rc3-1+exp1"
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -12694,7 +12924,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12702,7 +12932,7 @@
   {
     "id": "DEBIAN-CVE-2026-97629",
     "details": "Description When NGINX Plus or NGINX Open Source is configured with ssl_session_cache   shared:name:size  without an explicit ssl_session_ticket_key file directives to automatically rotate SSL session ticket keys, a remote unauthenticated attacker is able to forge client SSL sessions   in a non-deterministic manner that is beyond the attacker's control. An attacker could leverage this vulnerability to bypass verification of client certificates.  Impact   This vulnerability can lead to the exposure of resources or functionality to unintended actors, possibly providing attackers with access to sensitive information. There is no control plane exposure; this is a data plane issue only.       Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-20T12:00:06.719897269Z",
+    "modified": "2026-12-05T16:48:08.327473503Z",
     "published": "2026-10-14T15:17:28.600Z",
     "upstream": [
       "CVE-2026-97629"
@@ -12823,7 +13053,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -12831,7 +13061,7 @@
   {
     "id": "DEBIAN-CVE-2026-97205",
     "details": "NGINX Plus and NGINX Open Source have a vulnerability in the ngx_http_core_module module. When asynchronous file I/O (AIO) is enabled in certain configurations, processing a Server Side Includes (SSI) page containing “include virtual” commands may trigger a Use-After-Free (UAF) in the NGINX worker process. This may cause memory corruption or a worker process crash. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.  Impact: This vulnerability may allow remote attackers to cause a denial-of-service (DoS) on the NGINX system, corrupt its memory, or possibly trigger code execution. There is no control plane exposure; this is a data plane issue only.     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-20T10:00:12.969858573Z",
+    "modified": "2026-12-05T16:47:47.429921072Z",
     "published": "2026-10-14T15:17:28.200Z",
     "upstream": [
       "CVE-2026-97205"
@@ -12991,7 +13221,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -12999,7 +13229,7 @@
   {
     "id": "DEBIAN-CVE-2026-95101",
     "details": "Description NGINX Plus and NGINX Open Source have a vulnerability in the ngx_http_v3_module module. When using HTTP/3 with   proxy_request_buffering on directive, an unauthenticated attacker may be able to inject data in the proxied request.  Impact   This vulnerability may allow remote attackers to   inject data in the proxied request.  There is no control plane exposure; this is a data plane issue only.       Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-20T12:00:06.745585143Z",
+    "modified": "2026-12-05T16:48:22.199936128Z",
     "published": "2026-10-14T15:17:27.100Z",
     "upstream": [
       "CVE-2026-95101"
@@ -13120,7 +13350,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -13128,7 +13358,7 @@
   {
     "id": "DEBIAN-CVE-2026-93479",
     "details": "A vulnerability exists in NGINX Plus and NGINX Open Source when a map directive uses regex matching and the root directive or access log format references the map's regex capture variables before referencing the map output variable. Alternatively, the same result could be achieved by using a non-cacheable variable in a string expression under certain conditions. An unauthenticated attacker along with conditions beyond their control can exploit this vulnerability by sending crafted HTTP requests. This may cause a heap buffer overflow in the NGINX worker process leading to a restart. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.  Impact:  This vulnerability may allow remote attackers to cause a denial-of-service (DoS) on the NGINX system or to possibly trigger a code execution. There is no control plane exposure; this is a data plane issue only.  Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-20T00:00:07.506729726Z",
+    "modified": "2026-12-05T16:48:20.397152828Z",
     "published": "2026-10-14T15:17:26.810Z",
     "upstream": [
       "CVE-2026-93479"
@@ -13288,7 +13518,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -13296,7 +13526,7 @@
   {
     "id": "DEBIAN-CVE-2026-15176",
     "details": "A vulnerability exists in NGINX Plus and NGINX Open Source when a location is configured that uses the alias directive together with rewrite and a set or return directive referencing the $request_filename variable. Alternatively, the same result could be achieved when the $request_filename variable is used in an access log format directive. An unauthenticated attacker along with conditions beyond their control can exploit this vulnerability by sending crafted HTTP requests. This may cause a heap buffer overflow in the NGINX worker process leading to a restart. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.  Impact: This vulnerability may allow remote attackers to cause a denial-of-service (DoS) on the NGINX system or to possibly trigger a code execution. There is no control plane exposure; this is a data plane issue only.     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-11-20T09:47:23.391678469Z",
+    "modified": "2026-12-05T16:47:43.803403103Z",
     "published": "2026-10-14T15:17:19.140Z",
     "upstream": [
       "CVE-2026-15176"
@@ -13456,7 +13686,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -13464,7 +13694,7 @@
   {
     "id": "DEBIAN-CVE-2026-92392",
     "details": "During an upload, curl mishandles HTTP/2 `RST_STREAM` received from the server (with reason `HTTP_1_1_REQUIRED` or `REFUSED_STREAM`) leading to a use after free of a `struct Curl_easy` object.",
-    "modified": "2026-11-16T11:00:11.937044301Z",
+    "modified": "2026-12-05T16:47:29.937660382Z",
     "published": "2026-10-14T08:17:05.997Z",
     "upstream": [
       "CVE-2026-92392"
@@ -13628,7 +13858,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -13684,7 +13914,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -13692,7 +13922,7 @@
   {
     "id": "DEBIAN-CVE-2026-92543",
     "details": "Docker Engine classifies a registry hostname as insecure using an any-match DNS check. loadInsecureRegistries() injects 127.0.0.0/8 and ::1/128 as insecure CIDRs by default. isCIDRMatch resolves all of the hostname's addresses and returns true if a single address is in the insecure CIDR list. Because the transport re-dials the hostname rather than the CIDR-matching address, a DNS answer set of one loopback IP plus a non-loopback attacker IP disables certificate verification and enables HTTP fallback for the registry connection.",
-    "modified": "2026-10-09T09:47:27.603832399Z",
+    "modified": "2026-12-05T16:47:47.438525385Z",
     "published": "2026-10-07T17:17:02.727Z",
     "upstream": [
       "CVE-2026-92543"
@@ -13872,7 +14102,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V4",
@@ -13880,7 +14110,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -13888,7 +14118,7 @@
   {
     "id": "DEBIAN-CVE-2026-92542",
     "details": "The firewall rules which mark VXLAN datagrams for encryption indiscriminately match both authentic VXLAN datagrams sent from the kernel and forged datagrams sent by user processes. Any packet sent from the host network namespace of a Linux Swarm node is encrypted with the overlay-network IPsec parameters which meets the following criteria:  - UDP datagram - Destination port is the Swarm data-path port - Datagram starts with a VXLAN header for the VNI of an encrypted overlay network which any running container on the node is connected to",
-    "modified": "2026-10-09T09:47:21.211023192Z",
+    "modified": "2026-12-05T16:47:50.359297701Z",
     "published": "2026-10-07T17:17:02.580Z",
     "upstream": [
       "CVE-2026-92542"
@@ -14068,7 +14298,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V4",
@@ -14076,7 +14306,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -14157,7 +14387,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14165,7 +14395,7 @@
   {
     "id": "DEBIAN-CVE-2026-84784",
     "details": "Issue summary: A malicious remote peer may flood the local QUIC stack with NEW_CONNECTION_ID frames by avoiding a limit check on how many connection IDs the remote QUIC stack can use.  Impact summary: The local QUIC stack sends a RETIRE_CONN_ID frame for every NEW_CONNECTION_ID frame it receives. The RETIRE_CONN_ID frame is dispatched via the Control Frame Queue (CFQ). If the remote peer also withholds ACKs, then it can force the local stack to allocate ~400MB (depending on ACK delay).  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: RFC 9000 sections 5.1.1 and 5.1.2 [1] describe the mechanism by which a remote peer can notify the local QUIC stack to change the destination connection ID (a.k.a. CID) the local stack uses to identify the connection at the remote peer. Each CID is associated with a sequence number. The sequence number is transmitted in NEW_CONNECTION_ID and RETIRE_CONNECTION_ID frames to identify the CID which is being either associated with a connection or retired.  The remote peer sends a NEW_CONNECTION_ID frame to let the local stack know a new CID is being associated with an existing connection. The NEW_CONNECTION_ID frame carries the new CID, its sequence number, and the retire-prior-to number. The retire-prior-to identifies existing CIDs that are to be retired. The local QUIC stack must send a RETIRE_CONNECTION_ID for every destination CID whose sequence number is less than retire-prior-to. The CID becomes retired after the local stack receives an ACK for its RETIRE_CONNECTION_ID frame.  Although the OpenSSL QUIC stack supports at most one destination CID for every connection, it can be tricked into processing more than one RETIRE_CONNECTION_ID frame per connection. The OpenSSL QUIC stack currently retires the destination CID as soon as it receives the NEW_CONNECTION_ID, while in fact the destination CID must be retired after an ACK for the RETIRE_CONNECTION_ID frame is received. Correcting the flawed logic also fixes the backlog growth.  [1] https://datatracker.ietf.org/doc/html/rfc9000#name-issuing-connection-ids  FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside of the OpenSSL FIPS module boundary.",
-    "modified": "2026-10-08T23:00:11.845782677Z",
+    "modified": "2026-12-05T17:07:15.616036716Z",
     "published": "2026-09-29T16:17:12.810Z",
     "upstream": [
       "CVE-2026-84784"
@@ -14240,6 +14470,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -14253,6 +14484,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -14272,7 +14504,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -14280,7 +14512,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14288,7 +14520,7 @@
   {
     "id": "DEBIAN-CVE-2026-84782",
     "details": "Issue summary: The DTLS retransmission logic does not correctly handle a handshake message write that is suspended part-way through. The retransmitted message can be read past the message buffer and the retransmission overwrites the internal state the suspended write needs to resume correctly.  Impact summary: The retransmitted message can disclose a heap memory to the peer as plaintext handshake data or cause a crash and a Denial of Service when the read reaches an unmapped memory region.  CWE: CWE-125: Out-of-bounds Read  Description: DTLS handshake messages can be written out in multiple fragments, and a write can suspend mid-message (returning WANT_WRITE) if the underlying transport temporarily cannot accept more data. While such a write is suspended, the DTLS retransmission timer may independently fire and ask the retransmission logic to resend an earlier, already-acknowledged-as-sent message from its retransmit queue.  The retransmission logic reused the same internal buffer and position tracking as the message that was still being written, without resetting the position back to the start of the message being retransmitted. As a result the retransmission was read starting from wherever the suspended write had left off, producing a mislabelled message whose body was leftover bytes from the other, larger message still in flight - content that was never meant to be sent at that point, and which could run past the end of the allocated buffer.  Separately, even when the retransmission is positioned correctly, allowing it to run to completion while another write is suspended overwrites the same shared bookkeeping that the suspended write depends on to resume. When the application later resumes the suspended write (via a subsequent SSL_read(), SSL_write(), SSL_accept(), or SSL_connect() call), it finds that bookkeeping in a state inconsistent with the message and aborts the process in a debugging build.  The fix resets the retransmission's read position to the start of the message before resending, and skips retransmission entirely whenever a handshake write is still suspended, deferring to the next call that resumes it instead.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-11-11T10:01:26.936817577Z",
+    "modified": "2026-12-05T17:09:16.299000199Z",
     "published": "2026-09-29T16:17:12.500Z",
     "upstream": [
       "CVE-2026-84782"
@@ -14415,6 +14647,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -14456,7 +14689,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14464,7 +14697,7 @@
   {
     "id": "DEBIAN-CVE-2026-77696",
     "details": "Issue summary: SM2 signature generation uses non-constant-time arithmetic on secret values, forming a timing side-channel.  Impact summary: An attacker able to measure SM2 signing times may learn information about the per-signature secret nonce, which over many signatures can, via a lattice / Hidden Number Problem attack, lead to recovery of the private key.  CWE: CWE-208: Observable Timing Discrepancy  Description: SM2 signature generation computes the signature value using variable-time BIGNUM operations on the secret nonce and the private key, so the time taken to produce an SM2 signature depends on these secret values, forming a timing side-channel.  Applications performing SM2 signature generation are affected on all platforms.  FIPS Impact: no SM2 is not a FIPS algorithm.",
-    "modified": "2026-11-11T10:01:25.772916423Z",
+    "modified": "2026-12-05T17:09:12.277390804Z",
     "published": "2026-09-29T16:17:11.493Z",
     "upstream": [
       "CVE-2026-77696"
@@ -14591,6 +14824,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -14632,7 +14866,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14640,7 +14874,7 @@
   {
     "id": "DEBIAN-CVE-2026-75806",
     "details": "Issue summary: An established DTLS 1.2 association using an AEAD cipher suite can be terminated by a single unauthenticated datagram whose encrypted fragment is shorter than the mandatory explicit IV and authentication tag overhead.  Impact summary: An attacker who can send a datagram that is routed to an existing DTLS 1.2 association can tear that association down without knowing any key material. This is a Denial of Service limited to the targeted association. There is no memory safety or confidentiality impact.  CWE: CWE-1284: Improper Validation of Specified Quantity in Input  Description: In TLS 1.2 and DTLS 1.2 every record protected by an AEAD cipher suite carries an explicit IV followed by the ciphertext and an authentication tag. When decrypting such a record the record layer passed the record length to the cipher implementation before checking that the record was long enough to contain the explicit IV and the tag. For a record shorter than that overhead the cipher implementation rejected the impossible length, and the record layer treated this as an internal failure and raised a fatal internal_error alert instead of treating the record as one that failed authentication.  In TLS 1.2 the same record causes a fatal internal_error alert instead of the expected bad_record_mac alert. Since any undecryptable record already terminates a TLS connection, this is a protocol conformance issue rather than a security issue in TLS.  The fix validates the record length against the explicit IV and tag length before any AEAD processing, so that TLS reports bad_record_mac and DTLS silently discards the record.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-11-11T10:01:26.904469650Z",
+    "modified": "2026-12-05T17:07:13.677332979Z",
     "published": "2026-09-29T16:17:11.217Z",
     "upstream": [
       "CVE-2026-75806"
@@ -14767,6 +15001,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -14808,7 +15043,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14816,7 +15051,7 @@
   {
     "id": "DEBIAN-CVE-2026-75805",
     "details": "Issue summary: A CMP client that requests certificate revocation on the basis of a PKCS#10 CSR may dereference a NULL pointer and terminate abnormally when processing a crafted revocation response.   Impact summary: The NULL pointer dereference happens on a read which  leads to a crash and a Denial of Service for the affected client application.  CWE: CWE-476: NULL-pointer dereference  Description: A CMP client revoking a certificate has to tell the server which certificate to revoke, and may do so by supplying a PKCS#10 CSR instead of the certificate itself or its issuer name and serial number. This is 'openssl cmp -cmd rr -csr <file>' on the command line, or OSSL_CMP_exec_RR_ses() with the certificate supplied via OSSL_CMP_CTX_set1_p10CSR() through the API.  A CSR does not contain the issuer name and serial number of the certificate, so the client does not send them. A server may optionally name the certificate it revoked in its response, and the client then compares that name against what it sent. Having sent neither an issuer name nor a serial number, it has nothing to compare against, and a server returning a specially crafted name causes the client to read from a NULL pointer and crash.  The revocation response is checked for valid message protection before the affected code is reached, so an attacker must be a malicious or compromised CMP server, or a man-in-the-middle in possession of the secret used for message protection. Clients that identify the certificate to be revoked by a certificate or by issuer and serial number rather than by a PKCS#10 CSR are not affected.  FIPS impact: no No FIPS modules are affected by this issue, as the CMP protocol implementation is outside the OpenSSL FIPS module boundary.",
-    "modified": "2026-11-11T10:01:26.374648879Z",
+    "modified": "2026-12-05T17:09:11.762037266Z",
     "published": "2026-09-29T16:17:11.063Z",
     "upstream": [
       "CVE-2026-75805"
@@ -14943,6 +15178,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -14984,7 +15220,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -14992,7 +15228,7 @@
   {
     "id": "DEBIAN-CVE-2026-75804",
     "details": "Issue summary: OpenSSL QUIC stack does not enforce connection level flow control for streams. Remote peers may send more bytes as long as they fit within the stream flow control limits.  Impact summary: A malicious remote peer may exploit the lack of connection flow control for streams to make the QUIC stack receive ~100MB of memory instead of 768 KiB (default flow control window size).  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: The local QUIC stack advertises two flow control limits to its remote peer: stream flow control limit and connection flow control limit. The remote peer must follow both limits when transmitting stream data.  Whenever the local QUIC stack receives a stream frame, it validates that the size of the received stream frame stays within flow control limits. If either limit is exceeded (stream level or connection level), then the QUIC stack must close the connection with a flow control error.  The vulnerable OpenSSL QUIC stack enforces the stream-level but not the connection-level limit. To exploit the issue, three conditions must be met:   - the remote peer opens several streams   - each stream must stay within the stream-level flow control limit   - there must be no zero-offset byte sent on any of the streams     (to prevent the vulnerable QUIC stack from consuming data). By meeting the conditions above, the remote peer may make the local stack allocate 2 x MAX_STREAMS x (stream flow control limit) bytes of memory. MAX_STREAMS defaults to 100, and the limit applies to both bidirectional and unidirectional streams, making it 200 in total. The default flow control window for a stream is 512kB. The remote peer may force the vulnerable QUIC stack to allocate 100MB of heap per connection.  FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside of the OpenSSL FIPS module boundary.",
-    "modified": "2026-10-08T23:00:11.168800152Z",
+    "modified": "2026-12-05T17:07:13.556251792Z",
     "published": "2026-09-29T16:17:10.887Z",
     "upstream": [
       "CVE-2026-75804"
@@ -15067,6 +15303,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -15080,6 +15317,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -15099,7 +15337,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -15107,7 +15345,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15115,7 +15353,7 @@
   {
     "id": "DEBIAN-CVE-2026-72897",
     "details": "Issue summary: A TLS server that calls SSL_set_SSL_CTX() to switch a connection to a different SSL_CTX part way through a handshake may access memory beyond the end of an internal array if the replacement context knows about more provider signature algorithms than the context the connection was created from. Applications which never call SSL_set_SSL_CTX() are not affected.  Impact summary: A remote peer may be able to cause a small out-of-bounds read, and in some circumstances a fixed-value out-of-bounds write, on the server heap. This may lead to a Denial of Service.  CWE: CWE-787: Out-of-bounds Write  Description: A TLS connection records how many certificate slots it has when it is created, taken from the SSL_CTX that created it: the built-in certificate types plus one slot for each provider TLS-SIGALG entry that context was aware of. That count sizes an internal array of per-slot certificate validity flags.  An application may replace a connection's SSL_CTX part way through the handshake by calling SSL_set_SSL_CTX(), most commonly from a servername callback in order to serve a different virtual host. Doing so did not refresh the recorded count. A provider signature algorithm's slot index is its position in the list of whichever context resolves it, so if the replacement context is aware of more of them than the original, an algorithm offered by the peer can resolve to an index beyond the end of the array. Processing the peer's signature algorithms then reads one four byte word past the end for each such algorithm and, where the word read is zero, writes a fixed value over it. A peer offering many of them can corrupt heap metadata and abort the process.  Only provider signature algorithms which occupy one of the excess slots, and which the server also has configured, have this effect. Codepoints the replacement context does not recognise are discarded without being resolved to a slot, and provider signature algorithms are usable only from TLS 1.3.  The two contexts must therefore be aware of different numbers of provider signature algorithms, which requires separate library contexts, a provider loaded between the two being created, or providers which differ in what they advertise - in 4.0, for example, the default provider advertises SM2 where the FIPS provider does not. A deployment meeting the condition is also unable to negotiate the affected algorithms with legitimate clients, since the same stale count hides the corresponding certificates, so the misconfiguration is likely to be noticed. For that reason, and because the configuration is not the default, this issue has been assessed as Low severity.  FIPS impact: no No FIPS modules are affected by this issue as the affected code is outside the OpenSSL FIPS module boundary.",
-    "modified": "2026-10-08T23:00:10.350992481Z",
+    "modified": "2026-12-05T17:09:09.933343988Z",
     "published": "2026-09-29T16:17:09.903Z",
     "upstream": [
       "CVE-2026-72897"
@@ -15190,6 +15428,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -15203,6 +15442,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -15222,7 +15462,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -15230,7 +15470,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15238,7 +15478,7 @@
   {
     "id": "DEBIAN-CVE-2026-54875",
     "details": "Issue summary: A non-constant-time optimized implementation of scalar point multiplication is used for SM2 private key operations on ARM64 and RISC-V platforms.  Impact summary: An attacker able to measure the time taken by, or to observe the cache-line access pattern of SM2 signing or decryption on an affected platform can learn information about the secret scalar.  CWE: CWE-208: Observable Timing Discrepancy  Description: On ARM64 and RISC-V processors, the SM2 curve uses an optimized scalar multiplication implementation whose conditional branches and table look ups are chosen according to the bits of the secret scalar. The execution time and the cache-access pattern therefore depend on the long-term private key (during SM2 decryption) or the per-signature nonce (during SM2 signature generation), forming a timing and cache side-channel.  FIPS Impact: no SM2 is not a FIPS algorithm and the optimized SM2 implementation is not part of the FIPS module.  OpenSSL 4.0, 3.6, 3.5 and 3.4 are vulnerable to this issue on AArch64 and RISC-V.  OpenSSL 3.0, 1.1.1 and 1.0.2 are not affected by this issue.  OpenSSL 4.0 users should upgrade to OpenSSL 4.0.3. OpenSSL 3.6 users should upgrade to OpenSSL 3.6.5. OpenSSL 3.5 users should upgrade to OpenSSL 3.5.9. OpenSSL 3.4 users should upgrade to OpenSSL 3.4.8.  This issue was reported on 2 May 2026 by Abhinav Agarwal. It was independently reported on 6 June 2026 by Feng Xue. The fix was developed by Igor Ustinov.  -- cut (non-publishing metadata for internal use) -- Reported by: Abhinav Agarwal, Feng Xue Fixed by: Igor Ustinov",
-    "modified": "2026-10-08T23:00:10.328930271Z",
+    "modified": "2026-12-05T17:09:00.523190821Z",
     "published": "2026-09-29T16:17:08.920Z",
     "upstream": [
       "CVE-2026-54875"
@@ -15313,6 +15553,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -15326,6 +15567,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -15345,7 +15587,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -15353,7 +15595,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15361,7 +15603,7 @@
   {
     "id": "DEBIAN-CVE-2026-54873",
     "details": "Issue summary: QUIC process may keep memory for QUIC packet buffer for much longer period than necessary.  Impact summary: Remote peer can exploit this vulnerability by sending maliciously crafted packets, making the local QUIC stack to keep the memory for packet buffers allocated. The time for which the memory remains allocated is entirely under the control of the potentially malicious remote peer.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: To save copy operation from the packet buffer to the stream reassemble buffer the QUIC stack leaves the stream data on the packet buffer waiting to be copied to a buffer provided by the local receiving application. The QUIC stack releases a reference to the packet buffer only after the data are copied to the application buffer. This design is more efficient for legitimate data transfers but enables an attacker to allocate a lot more memory than actually required by the data kept in the receiving stream buffer.  To mitigate the vulnerability, the QUIC stack now calculates and monitors memory overhead for every stream. The memory overhead for a single stream frame is calculated as a difference between the size of the whole packet that carries the stream frame and the size of the stream frame itself. The memory overhead for a single stream frame is added to the total (cumulative) memory overhead QUIC stack keeps for each stream. Once the cumulative memory overhead exceeds 64kB, the QUIC stack moves the stream frame data from the packet buffer to the stream buffer, starting with the next packet received.  FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside of the OpenSSL FIPS module boundary.",
-    "modified": "2026-10-08T23:00:10.316451288Z",
+    "modified": "2026-12-05T17:09:00.564242191Z",
     "published": "2026-09-29T16:17:08.763Z",
     "upstream": [
       "CVE-2026-54873"
@@ -15436,6 +15678,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -15449,6 +15692,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -15468,7 +15712,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -15476,7 +15720,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15484,7 +15728,7 @@
   {
     "id": "DEBIAN-CVE-2026-54872",
     "details": "Issue summary: The generic elliptic-curve scalar multiplication used for ECDSA and SM2 signature operations with curves that do not have a dedicated implementation leaks information about the secret nonce through timing.  Impact summary: An attacker able to measure signing times may learn information about the per-signature secret nonce, which over many signatures can, via a lattice / Hidden Number Problem attack, lead to recovery of the private key.  CWE: CWE-208: Observable Timing Discrepancy  Description: The generic elliptic-curve scalar multiplication used for curves that do not have a dedicated constant-time implementation pads the secret scalar with non-constant-time BIGNUM operations, so the time taken depends on the value of the secret scalar derived from the ECDSA and SM2 nonce.  The leak is very small; observing it requires a large number of measurements. The effect is largest for curves whose group order lies on a machine-word boundary, such as brainpoolP384r1.  Applications using ECDSA signing over the Brainpool and other generic prime curves, and SM2 signing on platforms that use the generic implementation, are vulnerable to this issue.  The NIST curves P-256, P-384 and P-521 use dedicated constant-time implementations and are not affected.  FIPS Impact: no The FIPS modules are not affected: the approved NIST curves used in the FIPS provider have dedicated constant-time implementations and do not use the affected code path.",
-    "modified": "2026-11-11T10:01:19.859621809Z",
+    "modified": "2026-12-05T17:09:00.551963015Z",
     "published": "2026-09-29T16:17:08.623Z",
     "upstream": [
       "CVE-2026-54872"
@@ -15611,6 +15855,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -15652,7 +15897,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15660,7 +15905,7 @@
   {
     "id": "DEBIAN-CVE-2026-42772",
     "details": "Issue summary: The QUIC stream reassembly algorithm performance deteriorates progressively as packets are arriving out of order. The worst case has a quadratic complexity proportional to the number of stream frames kept in the buffer for the received stream data.  Impact summary: A remote QUIC peer that completes the handshake can create a connection-scoped CPU pressure and potentially a Denial of Service using compliant STREAM frames inside the advertised receive window, with low attacker bandwidth.  CWE: CWE-407: Inefficient Algorithmic Complexity  Description: OpenSSL manages received QUIC stream fragments using a doubly-linked list. While it optimizes for append operations (at the end of the list), it falls back to a head-to-tail linear search for any fragment that does not immediately follow the current `tail`.  By manipulating the sequence of offsets, an attacker can force the server to perform O(n^2) operations, consuming excessive CPU time for the QUIC process.  FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside of the OpenSSL FIPS module boundary.",
-    "modified": "2026-10-08T23:00:10.470482816Z",
+    "modified": "2026-12-05T17:08:49.485789549Z",
     "published": "2026-09-29T16:17:07.640Z",
     "upstream": [
       "CVE-2026-42772"
@@ -15735,6 +15980,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -15748,6 +15994,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -15767,7 +16014,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -15775,7 +16022,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15783,7 +16030,7 @@
   {
     "id": "DEBIAN-CVE-2026-35191",
     "details": "Issue summary: The OpenSSL QUIC server, when configured to not preform address validation, can be forced to count incoming packets multiple times in its unvalidated credit computation, leading to a violation of the RFC 9000 unvalidated connection amplification limit of 3 times the amount of data received.  Impact summary: A remote attacker able to spoof packets to a server using the OpenSSL QUIC implementation might use the server for an amplification of a DDoS attack.  CWE: CWE-440: Expected Behavior Violation   Description: OpenSSL's QUIC stack, when operating as a server, enforces client address validation (RFC 9000, Section 8), to confirm the peer address is not used for a traffic amplification attack.  If this feature is disabled on the server, the QUIC stack limits the amount of server data that can be sent to 3 times the amount of data received from the peer address, until such time as the TLS handshake is completed.  The OpenSSL QUIC server, when operating in non-validation mode, adds the length of the whole datagram received to the unvalidated credit limit when processing each QUIC packet in the datagram. A remote peer may, after establishing a connection with an initial client hello frame, send a subsequent datagram containing multiple QUIC packets, leading the server to account the entire datagram length for each packet in the datagram, resulting in the server believing that the peer has sent more data than it actually has, thereby violating the 3x amplification limit mandated by the RFC.  FIPS impact: no As the QUIC stack lives outside the FIPS module boundary, no FIPS modules are affected by this CVE.",
-    "modified": "2026-10-08T23:00:10.273710801Z",
+    "modified": "2026-12-05T17:08:47.008427500Z",
     "published": "2026-09-29T16:17:07.490Z",
     "upstream": [
       "CVE-2026-35191"
@@ -15858,6 +16105,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -15871,6 +16119,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -15890,7 +16139,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -15898,7 +16147,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -15906,7 +16155,7 @@
   {
     "id": "DEBIAN-CVE-2026-35189",
     "details": "Issue summary: A certificate with many nameRelativeToCRLIssuer CRL distribution points causes disproportionate heap growth when OpenSSL caches X.509 extensions.  Impact summary: Receiving a crafted certificate from a malicious peer can lead to significant memory pressure and possible Denial of Service in clients or in servers that solicit client certificates.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: A certificate or a set of certificates that fits under the limit for size of certificates accepted from the peer (~100 KiB) can result in allocation of several hundred MiB of resident memory on the receiving side during a normal TLS handshake.  This may be enough to crash the client or server, if multiple concurrent connections lead to similarly large memory allocations.  The fix postpones processing of the CRL distribution points extensions in certificates to the time when the processed value is required for CRL processing. This avoids keeping large memory allocations for a long time when such certificates are received.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-11-11T10:01:14.362187936Z",
+    "modified": "2026-12-05T17:07:04.927718274Z",
     "published": "2026-09-29T16:17:07.330Z",
     "upstream": [
       "CVE-2026-35189"
@@ -16033,6 +16282,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -16074,7 +16324,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -16150,7 +16400,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -16207,7 +16457,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -16255,7 +16505,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -16263,7 +16513,7 @@
   {
     "id": "DEBIAN-CVE-2026-90439",
     "details": "NGINX Plus and NGINX Open Source have a vulnerability in the ngx_http_v3_module module. When using HTTP/3 with OpenSSL versions <= OpenSSL 3.5.0 under certain configurations, a limited heap buffer overflow could happen while processing a TLS handshake. This can happen in a non-deterministic manner that is beyond the attacker's control. This may cause a heap buffer overflow in the NGINX worker process leading to a restart and/or limited data corruption.  Impact: This vulnerability may allow remote attackers to cause a denial-of-service (DoS) on the NGINX system or limited data corruption. There is no control plane exposure; this is a data plane issue only.     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-10-01T03:03:53.027734824Z",
+    "modified": "2026-12-05T16:48:22.569971411Z",
     "published": "2026-09-15T15:17:27.023Z",
     "upstream": [
       "CVE-2026-90439"
@@ -16337,7 +16587,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V4",
@@ -16345,7 +16595,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -16400,7 +16650,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -16408,7 +16658,7 @@
   {
     "id": "DEBIAN-CVE-2026-82209",
     "details": "When libpsl support is enabled, libcurl fails to enforce the Public Suffix List boundary check when processing a `Set-Cookie` header where the `Domain` attribute explicitly matches an origin host that is itself a public suffix (e.g., `Domain=co.uk` set by `co.uk`).  Instead of coercing it into a strict host-only cookie, libcurl saves the cookie with wildcard domain scope (`.co.uk`). Consequently, the cookie is inappropriately included in subsequent outbound requests or HTTP redirects to arbitrary sibling subdomains under the same public suffix (e.g., `attacker.co.uk`).",
-    "modified": "2026-10-01T03:03:43.812257831Z",
+    "modified": "2026-12-05T17:09:15.369581356Z",
     "published": "2026-09-06T18:17:22.847Z",
     "upstream": [
       "CVE-2026-82209"
@@ -16574,10 +16824,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -16653,6 +16915,7 @@
           "8.14.1-2+deb13u3",
           "8.14.1-2+deb13u4",
           "8.14.1-2+deb13u5",
+          "8.14.1-2+deb13u7",
           "8.14.1-2+exp1",
           "8.15.0-1",
           "8.15.0-1~bpo13+1",
@@ -16726,10 +16989,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
-          "8.23.0~rc2-1+exp1"
+          "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -16839,7 +17114,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -16847,7 +17122,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16855,7 +17130,7 @@
   {
     "id": "DEBIAN-CVE-2026-82208",
     "details": "With the wolfSSL backend, when CA caching is enabled and an `CURLOPT_SSL_CTX_FUNCTION` callback replaces the trust store, libcurl can silently reinstall the cached store after the callback returns. A certificate trusted by the cached store but rejected by the callback-selected store is then incorrectly accepted.",
-    "modified": "2026-10-01T03:03:43.765957263Z",
+    "modified": "2026-12-05T17:09:15.196762951Z",
     "published": "2026-09-06T18:17:22.733Z",
     "upstream": [
       "CVE-2026-82208"
@@ -16891,6 +17166,7 @@
           "8.14.1-2+deb13u3",
           "8.14.1-2+deb13u4",
           "8.14.1-2+deb13u5",
+          "8.14.1-2+deb13u7",
           "8.14.1-2+exp1",
           "8.15.0-1",
           "8.15.0-1~bpo13+1",
@@ -16964,10 +17240,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
-          "8.23.0~rc2-1+exp1"
+          "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "unimportant"
@@ -17077,7 +17365,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -17085,7 +17373,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17093,7 +17381,7 @@
   {
     "id": "DEBIAN-CVE-2026-80255",
     "details": "A `Set-Cookie:` header using tab (horizontal tab, ASCII code 9) instead of space (ascii code 32) immediately before the `Secure` attribute causes curl to store the cookie without its Secure flag. The cookie might then wrongfully be sent over plaintext HTTP on subsequent requests to the same host.",
-    "modified": "2026-10-01T03:03:47.201580201Z",
+    "modified": "2026-12-05T17:09:13.961853193Z",
     "published": "2026-09-06T18:17:22.623Z",
     "upstream": [
       "CVE-2026-80255"
@@ -17129,6 +17417,7 @@
           "8.14.1-2+deb13u3",
           "8.14.1-2+deb13u4",
           "8.14.1-2+deb13u5",
+          "8.14.1-2+deb13u7",
           "8.14.1-2+exp1",
           "8.15.0-1",
           "8.15.0-1~bpo13+1",
@@ -17202,10 +17491,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
-          "8.23.0~rc2-1+exp1"
+          "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -17315,7 +17616,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -17323,7 +17624,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17331,7 +17632,7 @@
   {
     "id": "DEBIAN-CVE-2026-80230",
     "details": "When `CURLOPT_PINNEDPUBLICKEY` is configured alongside options that disable standard peer verification (`CURLOPT_SSL_VERIFYPEER = 0` and `CURLOPT_SSL_VERIFYHOST = 0`), libcurl fails to enforce public key pinning on connections established without a presented server certificate. Bypassing the pinning check under these disabled-verification conditions allows unauthenticated connections to succeed when they should be rejected.",
-    "modified": "2026-10-01T03:03:47.249356419Z",
+    "modified": "2026-12-05T17:09:13.974767142Z",
     "published": "2026-09-06T18:17:22.327Z",
     "upstream": [
       "CVE-2026-80230"
@@ -17497,10 +17798,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -17576,6 +17889,7 @@
           "8.14.1-2+deb13u3",
           "8.14.1-2+deb13u4",
           "8.14.1-2+deb13u5",
+          "8.14.1-2+deb13u7",
           "8.14.1-2+exp1",
           "8.15.0-1",
           "8.15.0-1~bpo13+1",
@@ -17649,10 +17963,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
-          "8.23.0~rc2-1+exp1"
+          "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -17760,7 +18086,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -17768,7 +18094,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17776,7 +18102,7 @@
   {
     "id": "DEBIAN-CVE-2026-80229",
     "details": "When performing transfers via libcurl’s multi interface, pooled TLS connections can outlive their originating easy handles. In OpenSSL 3 provider configurations, libcurl attaches an allocated library context to the easy handle's state and passes it to OpenSSL without acquiring an ownership reference; destroying the easy handle prematurely frees this context while the active connection retains a dangling pointer, leading to a heap-use-after-free upon subsequent I/O or post-handshake operations.",
-    "modified": "2026-10-01T03:03:42.502213646Z",
+    "modified": "2026-12-05T17:09:13.973847870Z",
     "published": "2026-09-06T18:17:22.217Z",
     "upstream": [
       "CVE-2026-80229"
@@ -17812,6 +18138,7 @@
           "8.14.1-2+deb13u3",
           "8.14.1-2+deb13u4",
           "8.14.1-2+deb13u5",
+          "8.14.1-2+deb13u7",
           "8.14.1-2+exp1",
           "8.15.0-1",
           "8.15.0-1~bpo13+1",
@@ -17885,10 +18212,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
-          "8.23.0~rc2-1+exp1"
+          "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -17996,7 +18335,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -18004,7 +18343,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18012,7 +18351,7 @@
   {
     "id": "DEBIAN-CVE-2026-19931",
     "details": "A flaw in libcurl makes it wrongly reuse an HTTP connection setup for a given hostname using Negotiate authentication, when the initial request is done using empty credentials. This can make user B's request get sent over user A's previously authenticated connection.",
-    "modified": "2026-10-01T03:03:19.732575577Z",
+    "modified": "2026-12-05T17:08:38.953586881Z",
     "published": "2026-09-06T18:17:20.733Z",
     "upstream": [
       "CVE-2026-19931"
@@ -18178,10 +18517,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -18257,6 +18608,7 @@
           "8.14.1-2+deb13u3",
           "8.14.1-2+deb13u4",
           "8.14.1-2+deb13u5",
+          "8.14.1-2+deb13u7",
           "8.14.1-2+exp1",
           "8.15.0-1",
           "8.15.0-1~bpo13+1",
@@ -18330,10 +18682,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
-          "8.23.0~rc2-1+exp1"
+          "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -18439,7 +18803,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -18447,7 +18811,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18455,7 +18819,7 @@
   {
     "id": "DEBIAN-CVE-2026-18924",
     "details": "A flaw in libcurl's handling of HTTP/2 Server Push streams, when the parent handle is set to share connections with other handles, can lead to use-after-free in the cleanup process.",
-    "modified": "2026-10-01T03:02:55.359149822Z",
+    "modified": "2026-12-05T17:08:38.687416736Z",
     "published": "2026-09-06T18:17:20.553Z",
     "upstream": [
       "CVE-2026-18924"
@@ -18621,10 +18985,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -18700,6 +19076,7 @@
           "8.14.1-2+deb13u3",
           "8.14.1-2+deb13u4",
           "8.14.1-2+deb13u5",
+          "8.14.1-2+deb13u7",
           "8.14.1-2+exp1",
           "8.15.0-1",
           "8.15.0-1~bpo13+1",
@@ -18773,10 +19150,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
-          "8.23.0~rc2-1+exp1"
+          "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -18882,7 +19271,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -18890,7 +19279,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18898,7 +19287,7 @@
   {
     "id": "DEBIAN-CVE-2026-13608",
     "details": "A flaw in the libcurl SASL negotiation for LDAP authentication allows an incomplete handshake sequence to be misinterpreted as a successful cryptographic verification. An attacker executing a Man-in-the-Middle (MITM) attack can inject a premature or shortcut response that bypasses complete peer validation.",
-    "modified": "2026-10-01T03:02:13.921762576Z",
+    "modified": "2026-12-05T17:08:23.545220492Z",
     "published": "2026-09-06T18:17:19.810Z",
     "upstream": [
       "CVE-2026-13608"
@@ -19064,10 +19453,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
           "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1",
           "8.3.0-1",
           "8.3.0-2",
           "8.3.0-2~bpo12+1",
@@ -19143,6 +19544,7 @@
           "8.14.1-2+deb13u3",
           "8.14.1-2+deb13u4",
           "8.14.1-2+deb13u5",
+          "8.14.1-2+deb13u7",
           "8.14.1-2+exp1",
           "8.15.0-1",
           "8.15.0-1~bpo13+1",
@@ -19216,10 +19618,22 @@
           "8.22.0~rc2-2",
           "8.22.0~rc3-1",
           "8.22.0~rc3-1+exp1",
+          "8.23.0-1",
+          "8.23.0-2",
+          "8.23.0-2+exp1",
+          "8.23.0-2~bpo13+1",
           "8.23.0~rc1-1",
           "8.23.0~rc1-2",
           "8.23.0~rc2-1",
-          "8.23.0~rc2-1+exp1"
+          "8.23.0~rc2-1+exp1",
+          "8.23.0~rc3-1",
+          "8.23.0~rc3-1+exp1",
+          "8.24.0~rc1-1",
+          "8.24.0~rc1-1+exp1",
+          "8.24.0~rc2-1",
+          "8.24.0~rc2-1+exp1",
+          "8.24.0~rc3-1",
+          "8.24.0~rc3-1+exp1"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -19325,7 +19739,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -19333,7 +19747,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -19341,7 +19755,7 @@
   {
     "id": "DEBIAN-CVE-2026-75803",
     "details": "Issue summary: ChaCha20-Poly1305 and AES-OCB decryption with an empty ciphertext can report success without verifying the supplied authentication tag when the operation is finalized by calling the EVP_Cipher() function.  Impact summary: Applications calling EVP_Cipher() on an empty ciphertext and expecting the call to check the AEAD tag may accept forged messages.  CWE: CWE-354 (Improper Validation of Integrity Check Value)  Description: The EVP_Cipher() API call for AEAD ciphers behaves like a one shot encryption and decryption call. It also verifies the AEAD tag after the decryption operation. However for AES-OCB and ChaCha20-Poly1305 ciphers it skipped the AEAD tag verification when an empty ciphertext was passed to the function. The callers of this function might believe that a successful return indicates a valid AEAD tag for these ciphers, even when that has not truly been validated in this case.  FIPS impact: no The FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE as the affected algorithms are not FIPS approved and thus not implemented in the FIPS module.",
-    "modified": "2026-10-01T03:03:34.474194253Z",
+    "modified": "2026-12-05T17:07:13.633627767Z",
     "published": "2026-08-25T13:19:29.570Z",
     "upstream": [
       "CVE-2026-75803"
@@ -19466,6 +19880,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -19479,6 +19894,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -19497,7 +19913,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -19505,7 +19921,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19513,7 +19929,7 @@
   {
     "id": "DEBIAN-CVE-2026-63076",
     "details": "Issue summary: OpenSSL CMP password based protection verification only checks whether the protectionAlg parameter was not NULL and not its ASN.1 type, before treating it as a PBMParameter. A crafted message can contain a parameter of a different type, which is then dereferenced as an invalid pointer.  Impact summary: A remote, unauthenticated attacker can crash an application acting as a CMP server that accepts PBM-protected messages, or a CMP client talking to a malicious or intercepted CMP server, resulting in a Denial of Service.  CWE: CWE-476: NULL Pointer Dereference  Description: When verifying the password-based MAC protection of a CMP message, OpenSSL library reads the protectionAlg algorithm parameter with X509_ALGOR_get0(), which returns both the parameter type and its value pointer. The value is then cast to an ASN1_STRING and treated as the expected PBMParameter after only checking that pointer is not NULL. The parameter type returned by X509_ALGOR_get0() was never consulted.  This happens during protection verification, before any MAC is computed, so no knowledge of the PBM shared secret is required; the only precondition is that PBM verification is reachable. On the server side this is reached from OSSL_CMP_SRV_process_request() for any application that stands up a CMP server accepting PBM-protected messages, and on the client side from CMP response validation against a malicious or on-path (MITM) server. The reliable consequence is a denial of service; there is no memory disclosure, no controlled memory write, and no path to code execution. CMP is a specialized feature that an application must explicitly enable.  FIPS impact: no As the CMP code lives outside the FIPS module boundary, no FIPS modules are affected by this CVE.",
-    "modified": "2026-10-01T03:03:29.171410777Z",
+    "modified": "2026-12-05T17:09:03.654200277Z",
     "published": "2026-08-25T13:19:26.543Z",
     "upstream": [
       "CVE-2026-63076"
@@ -19638,6 +20054,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -19651,6 +20068,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -19669,7 +20087,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -19677,7 +20095,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19685,7 +20103,7 @@
   {
     "id": "DEBIAN-CVE-2026-63075",
     "details": "Issue summary: When OpenSSL processes QUIC traffic from a peer that repeatedly sends ack-eliciting packets while not acknowledging ACK-only responses, the QUIC stack can retain ACK-only packet metadata for the lifetime of the connection.  Impact summary: A remote peer that can complete a QUIC handshake can cause connection-scoped memory growth which may lead to Denial of Service through memory exhaustion, especially with sustained traffic or many concurrent QUIC connections.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: When the OpenSSL QUIC stack sends an ACK-only packet, there is no requirement by the QUIC protocol that the peer will acknowledge that ACK-only packet (i.e. it is itself not ack-eliciting). However, the OpenSSL implementation stores the metadata about the ACK frames regardless. In and of itself that's ok, but if a malicious peer establishes a connection, and then drives the connection such that ACK-only packets are forced from the  OpenSSL implementation peer (i.e., by sending numerous PING frames), and then withholding any subsequent acks for ack-eliciting data, like legitimate data, said malicious peer can force inappropriate memory growth on the OpenSSL peer, potentially leading to a Denial of Service.  The fix is to ensure that we account for the transmission of the ACK-only packet in the packet histories high and low watermark without actually storing the ACK-only packet metadata itself.  FIPS impact: no The OpenSSL FIPS module is not affected as the QUIC code is outside the FIPS module boundary.",
-    "modified": "2026-10-01T03:03:29.112289415Z",
+    "modified": "2026-12-05T17:09:03.658682214Z",
     "published": "2026-08-25T13:19:26.413Z",
     "upstream": [
       "CVE-2026-63075"
@@ -19759,6 +20177,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -19772,6 +20191,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -19790,7 +20210,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -19798,7 +20218,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19806,7 +20226,7 @@
   {
     "id": "DEBIAN-CVE-2026-63074",
     "details": "Issue summary: The OpenSSL Certificate Management Protocol (CMP) caches additional certificates (extraCerts) sent in a CMP message, but never expunges them (for instance if they are invalid).  If a server reuses an OSSL_CMP_CTX frequently, this cache of extraCerts may grow unboundedly, and a malicious client may flood a CMP server with requests driving this growth.  Impact summary: Users utilizing a CMP server that reuses a single OSSL_CMP_CTX for the lifetime of a server process may observe unbounded memory growth in the event a malicious client repeatedly sends requests containing unique extra certificates, which may lead to OOM conditions.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: If a remote user sends CMP messages to a server with a list of extraCerts and the message is rejected, the extraCerts from the message remains in the server contexts untrusted certificate stack.  This exposes servers with long lived ctx objects to Denial of Service attacks in which an attacker sends messages intending to be rejected with a large list of additional certificates repeatedly, forcing the server to store them indefinitely.     The issue was fixed by removing the added extra certs if the message is rejected, using the same method as when the context is configured to not do caching at all.  FIPS impact: no As the CMP code lives outside the FIPS module boundary, no FIPS modules are affected by this CVE.",
-    "modified": "2026-10-01T03:03:29.158243451Z",
+    "modified": "2026-12-05T17:07:10.129638562Z",
     "published": "2026-08-25T13:19:26.283Z",
     "upstream": [
       "CVE-2026-63074"
@@ -19931,6 +20351,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -19944,6 +20365,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -19962,7 +20384,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -19970,7 +20392,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19978,7 +20400,7 @@
   {
     "id": "DEBIAN-CVE-2026-63073",
     "details": "Issue summary: OpenSSL CMP response validation passed an unexpected response sender distinguished name directly as the format string to `ERR_raise_data()`.  Impact summary: A malicious or intercepted CMP endpoint can crash a CMP client that enforces an expected sender or uses a pinned server certificate whose subject becomes the default expected sender.  CWE: CWE-134 (Use of Externally-Controlled Format String)  Description: When validating a received CMP message, ossl_cmp_msg_check_update() converts the peer-supplied sender distinguished name with X509_NAME_oneline() and passes it directly as the format argument to ERR_raise_data(). Percent characters survive the conversion, so a sender DN such as \"CN=%s%n\" reaches BIO_vsnprintf() as an attacker-controlled format string with no matching variadic arguments. This path is only reached when the caller configures an expected sender or pins a server certificate, which is the normal configuration for a CMP client validating server responses.  Since the attacker controls the format string but none of the variadic arguments, such specifiers as %s and %n dereference or write through unrelated stack contents and crash the client. The reliable consequence is a denial of service, when the response comes from a malicious or intercepted CMP endpoint. There is no controlled memory write, arbitrary-address read, or reliable path to remote code execution.  FIPS impact: no  No FIPS modules are affected by this issue, as the CMP protocol implementation is outside the OpenSSL FIPS module boundary.",
-    "modified": "2026-10-01T03:03:19.448812276Z",
+    "modified": "2026-12-05T17:09:03.587436363Z",
     "published": "2026-08-25T13:19:26.147Z",
     "upstream": [
       "CVE-2026-63073"
@@ -20052,6 +20474,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -20065,6 +20488,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -20083,7 +20507,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -20091,7 +20515,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20099,7 +20523,7 @@
   {
     "id": "DEBIAN-CVE-2026-63072",
     "details": "Issue summary: OpenSSL CMS decryption sizes the key-unwrap output buffer based on querying the unwrapped key size, but the AES-WRAP-PAD unwrap primitive can write and cleanse more bytes than that query reports, causing an 8-byte out-of-bounds heap write.  Impact summary: An attacker who supplies a crafted CMS message can trigger a deterministic 8-byte out-of-bounds heap write when the victim decrypts it with CMS_decrypt(), corrupting the heap and typically resulting in a Denial of Service.  CWE: CWE-787: Out-of-bounds Write  Description: The key-wrap OID is potentially attacker-controlled on the wire. CMS unwrapping allows both id-aesNNN-wrap-pad and id-aesNNN-wrap ciphers. An attacker can take a legitimate message and change a single OID byte to select the padded variant while leaving the message otherwise valid. Since the unwrap key is derived from the recipient's private operation (ECDH key agreement or ML-KEM decapsulation), the RFC 5649 integrity check cannot pass, and the decryption fails with integrity failure.  The write is a fixed-size (8-byte), fixed-value (zero) heap overflow immediately past the allocation, requires no special configuration, and is reachable from the public CMS_decrypt() function. The consequence is a heap corruption leading to a Denial of Service. The fix in the CMS code sizes the unwrap output buffer for the worst case so a failed unwrap cannot write past the allocation.  FIPS impact: no  As the CMS code lives outside the FIPS module boundary, no FIPS modules are affected by this CVE.",
-    "modified": "2026-10-01T03:03:29.150126549Z",
+    "modified": "2026-12-05T17:09:03.784912424Z",
     "published": "2026-08-25T13:19:26.010Z",
     "upstream": [
       "CVE-2026-63072"
@@ -20224,6 +20648,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -20237,6 +20662,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -20255,7 +20681,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -20263,7 +20689,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20271,7 +20697,7 @@
   {
     "id": "DEBIAN-CVE-2026-54874",
     "details": "Issue summary: Receiving a DTLS record for a future epoch while a handshake is in progress causes OpenSSL to buffer far more memory than the record itself requires.  Impact summary: A peer can use a small amount of network traffic to make an OpenSSL DTLS endpoint retain a disproportionately large amount of memory, which may lead to a Denial of Service.  CWE: CWE-405: Asymmetric Resource Consumption (Amplification)  Description: While a DTLS handshake is in progress, a peer may legitimately have already moved on to the next epoch (for example, having sent its ChangeCipherSpec and Finished messages) before the local endpoint has processed the same transition, typically because of reordering on the underlying UDP transport. OpenSSL buffers such early records so that they can be processed once the local endpoint catches up.  Buffering a record currently retains the entire read buffer it arrived in, which is sized to hold the largest possible DTLS record (around 16 kilobytes), rather than just the bytes that make up the record itself. Up to 100 such records may be buffered per connection. As a result, a peer that sends a stream of small forged records claiming to belong to the next epoch can cause an OpenSSL DTLS endpoint to retain around 1.7 megabytes of memory, despite sending only a small fraction of that amount of data over the network.  An attacker therefore gains a memory amplification factor of around 1200, and can multiply the effect across as many associations as it is able to open, making this a remote memory exhaustion Denial of Service risk for DTLS servers. Since the memory retained per connection remains bounded, and any limit an application already places on the number of concurrent associations also bounds the total exposure, this issue has been assessed as Low severity.  FIPS impact: no  No FIPS modules are affected by this issue as the affected code is outside the OpenSSL FIPS module boundary.  OpenSSL 4.0, 3.6, 3.5, 3.4, 3.0, 1.1.1 and 1.0.2 are vulnerable to this issue.  OpenSSL 4.0 users should upgrade to OpenSSL 4.0.2. OpenSSL 3.6 users should upgrade to OpenSSL 3.6.4. OpenSSL 3.5 users should upgrade to OpenSSL 3.5.8. OpenSSL 3.4 users should upgrade to OpenSSL 3.4.7. OpenSSL 3.0 users should upgrade to OpenSSL 3.0.22.  Premium support customers only: OpenSSL 1.1.1 users should upgrade to OpenSSL 1.1.1zi OpenSSL 1.0.2 users should upgrade to OpenSSL 1.0.2zr  This issue was reported on 18 May 2026 by Amazon Web Services. The fix has been developed by Matt Caswell.  -- cut (non-publishing metadata for internal use) -- Reported by: Amazon Web Services Fixed by: Matt Caswell",
-    "modified": "2026-10-01T03:03:18.777127652Z",
+    "modified": "2026-12-05T17:09:00.522709121Z",
     "published": "2026-08-25T13:19:24.033Z",
     "upstream": [
       "CVE-2026-54874"
@@ -20396,6 +20822,7 @@
         ],
         "versions": [
           "3.5.1-1",
+          "3.5.10-1~deb13u1",
           "3.5.2-1",
           "3.5.3-1",
           "3.5.4-1",
@@ -20409,6 +20836,7 @@
           "3.5.7-1~deb13u1",
           "3.5.7-1~deb13u2",
           "3.5.7-1~deb13u3",
+          "3.5.9-1~deb13u1",
           "3.6.0-1",
           "3.6.0-2",
           "3.6.0~~alpha1-1",
@@ -20427,7 +20855,7 @@
         }
       }
     ],
-    "schema_version": "1.9.0",
+    "schema_version": "1.9.2",
     "severity": [
       {
         "type": "CVSS_V3",
@@ -20435,7 +20863,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-05T12:54:26.394332+00:00",
+      "fetched_at": "2026-12-06T12:51:29.957698+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
