@@ -1,5 +1,1595 @@
 [
   {
+    "id": "DEBIAN-CVE-2026-141138",
+    "details": "When NGINX Plus or NGINX Open Source is configured to serve files with the ngx_http_mp4_module module using the mp4 directive, a specially crafted MP4 file requested with a start or end argument can cause a worker process to write up to 8 bytes past the end of a heap-allocated buffer. The crafted file makes NGINX reload the buffer while it is still in use, after which a length field is misread, and an 8-byte value is written where only 4 bytes fit. Four of the overflowing bytes are always zero, and the remaining bytes are partially controlled by the request.  Impact: Traffic is disrupted while the NGINX worker process restarts. This vulnerability allows a local, authenticated attacker to cause a denial-of-service (DoS) or perform up to a 4-byte limited memory overwrite on the NGINX system. There is no control plane exposure; this is a data plane issue only.  Note: The ngx_http_mp4_module module is not included by default and must be explicitly enabled for NGINX Open Source edition. The ngx_http_mp4_module module is included in NGINX Plus.     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
+    "modified": "2026-12-10T14:00:07.979562748Z",
+    "published": "2026-12-09T15:56:15.203Z",
+    "upstream": [
+      "CVE-2026-141138"
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-141138"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:12",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=bookworm"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.22.1-9",
+          "1.22.1-9+deb12u1",
+          "1.22.1-9+deb12u10",
+          "1.22.1-9+deb12u11",
+          "1.22.1-9+deb12u12",
+          "1.22.1-9+deb12u2",
+          "1.22.1-9+deb12u3",
+          "1.22.1-9+deb12u4",
+          "1.22.1-9+deb12u5",
+          "1.22.1-9+deb12u6",
+          "1.22.1-9+deb12u7",
+          "1.22.1-9+deb12u8",
+          "1.22.1-9+deb12u9",
+          "1.24.0-1",
+          "1.24.0-1~exp1",
+          "1.24.0-2",
+          "1.26.0-1",
+          "1.26.0-1~exp1",
+          "1.26.0-2",
+          "1.26.0-3",
+          "1.26.2-1",
+          "1.26.3-1",
+          "1.26.3-2",
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141138.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:13",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=trixie"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.26.3-3+deb13u1",
+          "1.26.3-3+deb13u10",
+          "1.26.3-3+deb13u11",
+          "1.26.3-3+deb13u12",
+          "1.26.3-3+deb13u2",
+          "1.26.3-3+deb13u3",
+          "1.26.3-3+deb13u4",
+          "1.26.3-3+deb13u5",
+          "1.26.3-3+deb13u6",
+          "1.26.3-3+deb13u7",
+          "1.26.3-3+deb13u8",
+          "1.26.3-3+deb13u9",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141138.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:14",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=forky"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141138.json"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "severity": [
+      {
+        "type": "CVSS_V4",
+        "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+      }
+    ],
+    "_metadata": {
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
+      "source_package": "Debian/nginx",
+      "distribution": "debian"
+    }
+  },
+  {
+    "id": "DEBIAN-CVE-2026-141135",
+    "details": "This issue affects NGINX Plus and NGINX Open Source configurations that serve HTTP/3 over QUIC and enable Online Certificate Status Protocol (OCSP) stapling (ssl_stapling) or client-certificate OCSP validation (ssl_ocsp). When the Transport Layer Security (TLS) handshake requires an OCSP lookup, NGINX allocates an additional connection to contact the OCSP responder. However, the main QUIC connection is marked as eligible for reclamation immediately after it is created. If the worker is running low on available connection slots, allocating the OCSP connection may cause the ngx_drain_connections() function to free the main QUIC connection while the handshake is still in progress. The handshake code then accesses the freed connection, resulting in a use-after-free condition in the worker process.  Impact: A remote, unauthenticated attacker could leverage this vulnerability to restart the NGINX worker process. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
+    "modified": "2026-12-10T14:00:08.039585026Z",
+    "published": "2026-12-09T15:56:14.950Z",
+    "upstream": [
+      "CVE-2026-141135"
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-141135"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:12",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=bookworm"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.22.1-9",
+          "1.22.1-9+deb12u1",
+          "1.22.1-9+deb12u10",
+          "1.22.1-9+deb12u11",
+          "1.22.1-9+deb12u12",
+          "1.22.1-9+deb12u2",
+          "1.22.1-9+deb12u3",
+          "1.22.1-9+deb12u4",
+          "1.22.1-9+deb12u5",
+          "1.22.1-9+deb12u6",
+          "1.22.1-9+deb12u7",
+          "1.22.1-9+deb12u8",
+          "1.22.1-9+deb12u9",
+          "1.24.0-1",
+          "1.24.0-1~exp1",
+          "1.24.0-2",
+          "1.26.0-1",
+          "1.26.0-1~exp1",
+          "1.26.0-2",
+          "1.26.0-3",
+          "1.26.2-1",
+          "1.26.3-1",
+          "1.26.3-2",
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141135.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:13",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=trixie"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.26.3-3+deb13u1",
+          "1.26.3-3+deb13u10",
+          "1.26.3-3+deb13u11",
+          "1.26.3-3+deb13u12",
+          "1.26.3-3+deb13u2",
+          "1.26.3-3+deb13u3",
+          "1.26.3-3+deb13u4",
+          "1.26.3-3+deb13u5",
+          "1.26.3-3+deb13u6",
+          "1.26.3-3+deb13u7",
+          "1.26.3-3+deb13u8",
+          "1.26.3-3+deb13u9",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141135.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:14",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=forky"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141135.json"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "severity": [
+      {
+        "type": "CVSS_V4",
+        "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+      }
+    ],
+    "_metadata": {
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
+      "source_package": "Debian/nginx",
+      "distribution": "debian"
+    }
+  },
+  {
+    "id": "DEBIAN-CVE-2026-141133",
+    "details": "When NGINX Plus or NGINX Open Source has the root or alias directives built from a variable that contains a null character, NGINX copies the resulting path with a routine that stops at the null while preserving the original length, leaving the remainder of the path buffer uninitialized but counted as part of the path. If $document_root is then exposed to the client, uninitialized worker process memory is disclosed.  Impact: A remote unauthenticated attacker could leverage this vulnerability to disclose uninitialized worker process memory. There is no control plane exposure; this is a data plane issue only.  Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
+    "modified": "2026-12-10T14:00:07.967170798Z",
+    "published": "2026-12-09T15:56:14.703Z",
+    "upstream": [
+      "CVE-2026-141133"
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-141133"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:12",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=bookworm"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.22.1-9",
+          "1.22.1-9+deb12u1",
+          "1.22.1-9+deb12u10",
+          "1.22.1-9+deb12u11",
+          "1.22.1-9+deb12u12",
+          "1.22.1-9+deb12u2",
+          "1.22.1-9+deb12u3",
+          "1.22.1-9+deb12u4",
+          "1.22.1-9+deb12u5",
+          "1.22.1-9+deb12u6",
+          "1.22.1-9+deb12u7",
+          "1.22.1-9+deb12u8",
+          "1.22.1-9+deb12u9",
+          "1.24.0-1",
+          "1.24.0-1~exp1",
+          "1.24.0-2",
+          "1.26.0-1",
+          "1.26.0-1~exp1",
+          "1.26.0-2",
+          "1.26.0-3",
+          "1.26.2-1",
+          "1.26.3-1",
+          "1.26.3-2",
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141133.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:13",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=trixie"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.26.3-3+deb13u1",
+          "1.26.3-3+deb13u10",
+          "1.26.3-3+deb13u11",
+          "1.26.3-3+deb13u12",
+          "1.26.3-3+deb13u2",
+          "1.26.3-3+deb13u3",
+          "1.26.3-3+deb13u4",
+          "1.26.3-3+deb13u5",
+          "1.26.3-3+deb13u6",
+          "1.26.3-3+deb13u7",
+          "1.26.3-3+deb13u8",
+          "1.26.3-3+deb13u9",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141133.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:14",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=forky"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141133.json"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "severity": [
+      {
+        "type": "CVSS_V4",
+        "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+      }
+    ],
+    "_metadata": {
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
+      "source_package": "Debian/nginx",
+      "distribution": "debian"
+    }
+  },
+  {
+    "id": "DEBIAN-CVE-2026-141132",
+    "details": "This issue affects NGINX Plus or NGINX Open Source configurations that use the underscores_in_headers directive with proxying to FastCGI, uWsgi, or SCGI backends. With this configuration, a specially crafted request can result in memory buffer overflow. This vulnerability may allow a remote, unauthenticated attacker to cause the NGINX worker process to restart.  Impact: This vulnerability may allow a remote, unauthenticated attacker to cause the NGINX worker process to restart. There is no control plane exposure; this is a data plane issue only.     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
+    "modified": "2026-12-10T14:00:08.035573298Z",
+    "published": "2026-12-09T15:56:14.467Z",
+    "upstream": [
+      "CVE-2026-141132"
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-141132"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:12",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=bookworm"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.22.1-9",
+          "1.22.1-9+deb12u1",
+          "1.22.1-9+deb12u10",
+          "1.22.1-9+deb12u11",
+          "1.22.1-9+deb12u12",
+          "1.22.1-9+deb12u2",
+          "1.22.1-9+deb12u3",
+          "1.22.1-9+deb12u4",
+          "1.22.1-9+deb12u5",
+          "1.22.1-9+deb12u6",
+          "1.22.1-9+deb12u7",
+          "1.22.1-9+deb12u8",
+          "1.22.1-9+deb12u9",
+          "1.24.0-1",
+          "1.24.0-1~exp1",
+          "1.24.0-2",
+          "1.26.0-1",
+          "1.26.0-1~exp1",
+          "1.26.0-2",
+          "1.26.0-3",
+          "1.26.2-1",
+          "1.26.3-1",
+          "1.26.3-2",
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141132.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:13",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=trixie"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.26.3-3+deb13u1",
+          "1.26.3-3+deb13u10",
+          "1.26.3-3+deb13u11",
+          "1.26.3-3+deb13u12",
+          "1.26.3-3+deb13u2",
+          "1.26.3-3+deb13u3",
+          "1.26.3-3+deb13u4",
+          "1.26.3-3+deb13u5",
+          "1.26.3-3+deb13u6",
+          "1.26.3-3+deb13u7",
+          "1.26.3-3+deb13u8",
+          "1.26.3-3+deb13u9",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141132.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:14",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=forky"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141132.json"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "severity": [
+      {
+        "type": "CVSS_V4",
+        "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+      }
+    ],
+    "_metadata": {
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
+      "source_package": "Debian/nginx",
+      "distribution": "debian"
+    }
+  },
+  {
+    "id": "DEBIAN-CVE-2026-141128",
+    "details": "Description   NGINX Plus and NGINX Open Source have a vulnerability when configured with Transport Layer Security (TLS). During a TLS session, SSL_read() may need to write data, notably when processing TLS 1.3 post-handshake messages such as a client-initiated KeyUpdate that requires a server response. If the socket send buffer is full, SSL_read() returns SSL_ERROR_WANT_WRITE. NGINX then saves and substitutes the connection write handler. If the deferred write remains pending while the request finishes and the connection transitions to HTTP keepalive, NGINX may replace the handler and repurpose the connection data pointer for keepalive processing. When NGINX later restores and invokes the previously saved stale write handler, it may be called with a connection data pointer of an unexpected type. This vulnerability may allow a remote unauthenticated attacker to cause the NGINX worker process to restart.    Impact   This vulnerability may allow an   unauthenticated attacker to restart the NGINX worker process. There is no control plane exposure; this is a data plane issue only.       Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
+    "modified": "2026-12-10T14:00:10.558852372Z",
+    "published": "2026-12-09T15:56:14.033Z",
+    "upstream": [
+      "CVE-2026-141128"
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-141128"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:12",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=bookworm"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.22.1-9",
+          "1.22.1-9+deb12u1",
+          "1.22.1-9+deb12u10",
+          "1.22.1-9+deb12u11",
+          "1.22.1-9+deb12u12",
+          "1.22.1-9+deb12u2",
+          "1.22.1-9+deb12u3",
+          "1.22.1-9+deb12u4",
+          "1.22.1-9+deb12u5",
+          "1.22.1-9+deb12u6",
+          "1.22.1-9+deb12u7",
+          "1.22.1-9+deb12u8",
+          "1.22.1-9+deb12u9",
+          "1.24.0-1",
+          "1.24.0-1~exp1",
+          "1.24.0-2",
+          "1.26.0-1",
+          "1.26.0-1~exp1",
+          "1.26.0-2",
+          "1.26.0-3",
+          "1.26.2-1",
+          "1.26.3-1",
+          "1.26.3-2",
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141128.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:13",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=trixie"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.26.3-3+deb13u1",
+          "1.26.3-3+deb13u10",
+          "1.26.3-3+deb13u11",
+          "1.26.3-3+deb13u12",
+          "1.26.3-3+deb13u2",
+          "1.26.3-3+deb13u3",
+          "1.26.3-3+deb13u4",
+          "1.26.3-3+deb13u5",
+          "1.26.3-3+deb13u6",
+          "1.26.3-3+deb13u7",
+          "1.26.3-3+deb13u8",
+          "1.26.3-3+deb13u9",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141128.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:14",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=forky"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-141128.json"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "severity": [
+      {
+        "type": "CVSS_V4",
+        "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+      }
+    ],
+    "_metadata": {
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
+      "source_package": "Debian/nginx",
+      "distribution": "debian"
+    }
+  },
+  {
+    "id": "DEBIAN-CVE-2026-137663",
+    "details": "Description  NGINX Plus or NGINX Open Source has a vulnerability when it is configured with a feature that issues subrequests (such as SSI, mirror, auth_request, or addition). A subrequest created while the request body is being discarded inherits the body-discard state. When that subrequest is finalized, it discards the body a second time and decrements the request reference count twice freeing the request while it is still in use. This vulnerability may allow a remote, unauthenticated attacker to cause a use-after-free condition and restart the NGINX worker process.  Impact This vulnerability may allow an unauthenticated attacker to restart the NGINX worker process. There is no control plane exposure; this is a data plane issue only.       Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
+    "modified": "2026-12-10T14:00:09.815394049Z",
+    "published": "2026-12-09T15:56:13.810Z",
+    "upstream": [
+      "CVE-2026-137663"
+    ],
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-137663"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:12",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=bookworm"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.22.1-9",
+          "1.22.1-9+deb12u1",
+          "1.22.1-9+deb12u10",
+          "1.22.1-9+deb12u11",
+          "1.22.1-9+deb12u12",
+          "1.22.1-9+deb12u2",
+          "1.22.1-9+deb12u3",
+          "1.22.1-9+deb12u4",
+          "1.22.1-9+deb12u5",
+          "1.22.1-9+deb12u6",
+          "1.22.1-9+deb12u7",
+          "1.22.1-9+deb12u8",
+          "1.22.1-9+deb12u9",
+          "1.24.0-1",
+          "1.24.0-1~exp1",
+          "1.24.0-2",
+          "1.26.0-1",
+          "1.26.0-1~exp1",
+          "1.26.0-2",
+          "1.26.0-3",
+          "1.26.2-1",
+          "1.26.3-1",
+          "1.26.3-2",
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-137663.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:13",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=trixie"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.26.3-3+deb13u1",
+          "1.26.3-3+deb13u10",
+          "1.26.3-3+deb13u11",
+          "1.26.3-3+deb13u12",
+          "1.26.3-3+deb13u2",
+          "1.26.3-3+deb13u3",
+          "1.26.3-3+deb13u4",
+          "1.26.3-3+deb13u5",
+          "1.26.3-3+deb13u6",
+          "1.26.3-3+deb13u7",
+          "1.26.3-3+deb13u8",
+          "1.26.3-3+deb13u9",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-137663.json"
+        }
+      },
+      {
+        "package": {
+          "name": "nginx",
+          "ecosystem": "Debian:14",
+          "purl": "pkg:deb/debian/nginx?arch=source&distro=forky"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1.26.3-3",
+          "1.28.0-1",
+          "1.28.0-2",
+          "1.28.0-3",
+          "1.28.0-4",
+          "1.28.0-5",
+          "1.28.0-6",
+          "1.28.1-1",
+          "1.28.1-2",
+          "1.28.1-3",
+          "1.28.2-1",
+          "1.28.2-2",
+          "1.28.2-3",
+          "1.28.2-4",
+          "1.28.3-1",
+          "1.28.3-2",
+          "1.30.0-1",
+          "1.30.0-2",
+          "1.30.0-3",
+          "1.30.0-4",
+          "1.30.1-1",
+          "1.30.1-2",
+          "1.30.1-3",
+          "1.30.1-4",
+          "1.30.1-5",
+          "1.30.1-6",
+          "1.30.1-7",
+          "1.30.4-1",
+          "1.30.4-2",
+          "1.30.4-3",
+          "1.30.4-4",
+          "1.30.4-5",
+          "1.30.4-6",
+          "1.30.4-7",
+          "1.30.4-8",
+          "1.30.6-1",
+          "1.30.6-2",
+          "1.30.6-3",
+          "1.30.6-4",
+          "1.30.6-5",
+          "1.30.6-6",
+          "1.30.6-7"
+        ],
+        "ecosystem_specific": {
+          "urgency": "not yet assigned"
+        },
+        "database_specific": {
+          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-137663.json"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "severity": [
+      {
+        "type": "CVSS_V4",
+        "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+      }
+    ],
+    "_metadata": {
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
+      "source_package": "Debian/nginx",
+      "distribution": "debian"
+    }
+  },
+  {
     "id": "DEBIAN-CVE-2026-111951",
     "modified": "2026-12-09T12:00:06.513092581Z",
     "published": "2026-12-09T11:47:48.399911432Z",
@@ -475,7 +2065,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -609,7 +2199,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -743,7 +2333,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -1001,7 +2591,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -1264,7 +2854,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -1522,7 +3112,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -2003,7 +3593,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -2261,7 +3851,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -2742,7 +4332,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -3000,7 +4590,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -3134,7 +4724,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -3268,7 +4858,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -3526,7 +5116,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -3784,7 +5374,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -3918,7 +5508,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -4176,7 +5766,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -4434,7 +6024,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -4915,7 +6505,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -4998,7 +6588,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -5053,7 +6643,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -5108,7 +6698,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -5192,7 +6782,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -5441,7 +7031,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -5637,7 +7227,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -5765,7 +7355,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -5942,7 +7532,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -6016,7 +7606,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -6086,7 +7676,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -6259,7 +7849,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -6432,7 +8022,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -6605,7 +8195,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -6613,7 +8203,7 @@
   {
     "id": "DEBIAN-CVE-2026-123633",
     "details": "When NGINX Plus or NGINX Open Source is configured to use HTTP/2 for client connections and proxy client requests to a backend, a specially crafted request can result in use-after-free in the worker process, if this process is running low on worker_connections. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.     Impact:    This vulnerability may allow remote attackers to cause a denial-of-service (DoS) on the NGINX system or may allow a code execution. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-12-05T16:48:20.116775376Z",
+    "modified": "2026-12-10T09:47:33.353924691Z",
     "published": "2026-11-18T16:18:04.207Z",
     "upstream": [
       "CVE-2026-123633"
@@ -6770,7 +8360,7 @@
         }
       }
     ],
-    "schema_version": "1.9.2",
+    "schema_version": "1.9.3",
     "severity": [
       {
         "type": "CVSS_V4",
@@ -6778,7 +8368,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -6951,7 +8541,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -7085,7 +8675,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -7219,7 +8809,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -7392,7 +8982,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -7565,7 +9155,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -7838,7 +9428,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -8087,7 +9677,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -8215,7 +9805,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -8488,7 +10078,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -8616,7 +10206,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -8744,7 +10334,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -8872,7 +10462,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -9121,7 +10711,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -9249,7 +10839,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -9377,7 +10967,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -9505,7 +11095,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -9633,7 +11223,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -9882,7 +11472,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -9959,7 +11549,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -10020,7 +11610,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -10496,7 +12086,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -10629,7 +12219,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11103,7 +12693,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -11577,7 +13167,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12051,7 +13641,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12525,7 +14115,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12778,7 +14368,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -13031,7 +14621,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -13505,7 +15095,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -13979,7 +15569,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -14451,7 +16041,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -14704,7 +16294,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -14957,7 +16547,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -15088,7 +16678,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -15219,7 +16809,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -15693,7 +17283,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -15952,7 +17542,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16432,7 +18022,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16563,7 +18153,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16694,7 +18284,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16823,7 +18413,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17297,7 +18887,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17769,7 +19359,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17898,7 +19488,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -18066,7 +19656,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -18195,7 +19785,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -18363,7 +19953,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -18531,7 +20121,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -18703,7 +20293,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18759,7 +20349,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18955,7 +20545,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -19151,7 +20741,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -19232,7 +20822,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19357,7 +20947,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19534,7 +21124,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19711,7 +21301,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -19888,7 +21478,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20065,7 +21655,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20190,7 +21780,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20315,7 +21905,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20440,7 +22030,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20565,745 +22155,8 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
+      "fetched_at": "2026-12-10T19:11:49.298657+00:00",
       "source_package": "Debian/openssl",
-      "distribution": "debian"
-    }
-  },
-  {
-    "id": "DEBIAN-CVE-2026-54872",
-    "details": "Issue summary: The generic elliptic-curve scalar multiplication used for ECDSA and SM2 signature operations with curves that do not have a dedicated implementation leaks information about the secret nonce through timing.  Impact summary: An attacker able to measure signing times may learn information about the per-signature secret nonce, which over many signatures can, via a lattice / Hidden Number Problem attack, lead to recovery of the private key.  CWE: CWE-208: Observable Timing Discrepancy  Description: The generic elliptic-curve scalar multiplication used for curves that do not have a dedicated constant-time implementation pads the secret scalar with non-constant-time BIGNUM operations, so the time taken depends on the value of the secret scalar derived from the ECDSA and SM2 nonce.  The leak is very small; observing it requires a large number of measurements. The effect is largest for curves whose group order lies on a machine-word boundary, such as brainpoolP384r1.  Applications using ECDSA signing over the Brainpool and other generic prime curves, and SM2 signing on platforms that use the generic implementation, are vulnerable to this issue.  The NIST curves P-256, P-384 and P-521 use dedicated constant-time implementations and are not affected.  FIPS Impact: no The FIPS modules are not affected: the approved NIST curves used in the FIPS provider have dedicated constant-time implementations and do not use the affected code path.",
-    "modified": "2026-12-05T17:09:00.551963015Z",
-    "published": "2026-09-29T16:17:08.623Z",
-    "upstream": [
-      "CVE-2026-54872"
-    ],
-    "references": [
-      {
-        "type": "ADVISORY",
-        "url": "https://security-tracker.debian.org/tracker/CVE-2026-54872"
-      }
-    ],
-    "affected": [
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:12",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=bookworm"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.0.22-1~deb12u2"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.0.10-1",
-          "3.0.10-1~deb12u1",
-          "3.0.11-1",
-          "3.0.11-1~deb12u1",
-          "3.0.11-1~deb12u2",
-          "3.0.12-1",
-          "3.0.12-2",
-          "3.0.13-1~deb12u1",
-          "3.0.13-1~deb12u2",
-          "3.0.14-1~deb12u1",
-          "3.0.14-1~deb12u2",
-          "3.0.15-1~deb12u1",
-          "3.0.16-1~deb12u1",
-          "3.0.17-1~deb12u1",
-          "3.0.17-1~deb12u2",
-          "3.0.17-1~deb12u3",
-          "3.0.18-1~deb12u1",
-          "3.0.18-1~deb12u2",
-          "3.0.19-1~deb12u1",
-          "3.0.19-1~deb12u2",
-          "3.0.20-1~deb12u1",
-          "3.0.20-1~deb12u2",
-          "3.0.22-1~deb12u1",
-          "3.0.9-1"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-54872.json"
-        }
-      },
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:13",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=trixie"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.5.7-1~deb13u3"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.1-1+deb13u1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1",
-          "3.5.7-1~deb13u2"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-54872.json"
-        }
-      },
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:14",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=forky"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.6.5-1"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.10-1~deb13u1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1",
-          "3.5.7-1~deb13u2",
-          "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-54872.json"
-        }
-      }
-    ],
-    "schema_version": "1.9.2",
-    "severity": [
-      {
-        "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
-      }
-    ],
-    "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
-      "source_package": "Debian/openssl",
-      "distribution": "debian"
-    }
-  },
-  {
-    "id": "DEBIAN-CVE-2026-42772",
-    "details": "Issue summary: The QUIC stream reassembly algorithm performance deteriorates progressively as packets are arriving out of order. The worst case has a quadratic complexity proportional to the number of stream frames kept in the buffer for the received stream data.  Impact summary: A remote QUIC peer that completes the handshake can create a connection-scoped CPU pressure and potentially a Denial of Service using compliant STREAM frames inside the advertised receive window, with low attacker bandwidth.  CWE: CWE-407: Inefficient Algorithmic Complexity  Description: OpenSSL manages received QUIC stream fragments using a doubly-linked list. While it optimizes for append operations (at the end of the list), it falls back to a head-to-tail linear search for any fragment that does not immediately follow the current `tail`.  By manipulating the sequence of offsets, an attacker can force the server to perform O(n^2) operations, consuming excessive CPU time for the QUIC process.  FIPS impact: no The FIPS module is not affected as the QUIC implementation is outside of the OpenSSL FIPS module boundary.",
-    "modified": "2026-12-05T17:08:49.485789549Z",
-    "published": "2026-09-29T16:17:07.640Z",
-    "upstream": [
-      "CVE-2026-42772"
-    ],
-    "references": [
-      {
-        "type": "ADVISORY",
-        "url": "https://security-tracker.debian.org/tracker/CVE-2026-42772"
-      }
-    ],
-    "affected": [
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:13",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=trixie"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.5.7-1~deb13u3"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.1-1+deb13u1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1",
-          "3.5.7-1~deb13u2"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-42772.json"
-        }
-      },
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:14",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=forky"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.6.5-1"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.10-1~deb13u1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1",
-          "3.5.7-1~deb13u2",
-          "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-42772.json"
-        }
-      }
-    ],
-    "schema_version": "1.9.2",
-    "severity": [
-      {
-        "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
-      }
-    ],
-    "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
-      "source_package": "Debian/openssl",
-      "distribution": "debian"
-    }
-  },
-  {
-    "id": "DEBIAN-CVE-2026-35191",
-    "details": "Issue summary: The OpenSSL QUIC server, when configured to not preform address validation, can be forced to count incoming packets multiple times in its unvalidated credit computation, leading to a violation of the RFC 9000 unvalidated connection amplification limit of 3 times the amount of data received.  Impact summary: A remote attacker able to spoof packets to a server using the OpenSSL QUIC implementation might use the server for an amplification of a DDoS attack.  CWE: CWE-440: Expected Behavior Violation   Description: OpenSSL's QUIC stack, when operating as a server, enforces client address validation (RFC 9000, Section 8), to confirm the peer address is not used for a traffic amplification attack.  If this feature is disabled on the server, the QUIC stack limits the amount of server data that can be sent to 3 times the amount of data received from the peer address, until such time as the TLS handshake is completed.  The OpenSSL QUIC server, when operating in non-validation mode, adds the length of the whole datagram received to the unvalidated credit limit when processing each QUIC packet in the datagram. A remote peer may, after establishing a connection with an initial client hello frame, send a subsequent datagram containing multiple QUIC packets, leading the server to account the entire datagram length for each packet in the datagram, resulting in the server believing that the peer has sent more data than it actually has, thereby violating the 3x amplification limit mandated by the RFC.  FIPS impact: no As the QUIC stack lives outside the FIPS module boundary, no FIPS modules are affected by this CVE.",
-    "modified": "2026-12-05T17:08:47.008427500Z",
-    "published": "2026-09-29T16:17:07.490Z",
-    "upstream": [
-      "CVE-2026-35191"
-    ],
-    "references": [
-      {
-        "type": "ADVISORY",
-        "url": "https://security-tracker.debian.org/tracker/CVE-2026-35191"
-      }
-    ],
-    "affected": [
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:13",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=trixie"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.5.7-1~deb13u3"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.1-1+deb13u1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1",
-          "3.5.7-1~deb13u2"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-35191.json"
-        }
-      },
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:14",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=forky"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.6.5-1"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.10-1~deb13u1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1",
-          "3.5.7-1~deb13u2",
-          "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-35191.json"
-        }
-      }
-    ],
-    "schema_version": "1.9.2",
-    "severity": [
-      {
-        "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
-      }
-    ],
-    "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
-      "source_package": "Debian/openssl",
-      "distribution": "debian"
-    }
-  },
-  {
-    "id": "DEBIAN-CVE-2026-35189",
-    "details": "Issue summary: A certificate with many nameRelativeToCRLIssuer CRL distribution points causes disproportionate heap growth when OpenSSL caches X.509 extensions.  Impact summary: Receiving a crafted certificate from a malicious peer can lead to significant memory pressure and possible Denial of Service in clients or in servers that solicit client certificates.  CWE: CWE-770: Allocation of Resources Without Limits or Throttling  Description: A certificate or a set of certificates that fits under the limit for size of certificates accepted from the peer (~100 KiB) can result in allocation of several hundred MiB of resident memory on the receiving side during a normal TLS handshake.  This may be enough to crash the client or server, if multiple concurrent connections lead to similarly large memory allocations.  The fix postpones processing of the CRL distribution points extensions in certificates to the time when the processed value is required for CRL processing. This avoids keeping large memory allocations for a long time when such certificates are received.  FIPS impact: no The affected code is outside the FIPS module boundary.",
-    "modified": "2026-12-05T17:07:04.927718274Z",
-    "published": "2026-09-29T16:17:07.330Z",
-    "upstream": [
-      "CVE-2026-35189"
-    ],
-    "references": [
-      {
-        "type": "ADVISORY",
-        "url": "https://security-tracker.debian.org/tracker/CVE-2026-35189"
-      }
-    ],
-    "affected": [
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:12",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=bookworm"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.0.22-1~deb12u2"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.0.10-1",
-          "3.0.10-1~deb12u1",
-          "3.0.11-1",
-          "3.0.11-1~deb12u1",
-          "3.0.11-1~deb12u2",
-          "3.0.12-1",
-          "3.0.12-2",
-          "3.0.13-1~deb12u1",
-          "3.0.13-1~deb12u2",
-          "3.0.14-1~deb12u1",
-          "3.0.14-1~deb12u2",
-          "3.0.15-1~deb12u1",
-          "3.0.16-1~deb12u1",
-          "3.0.17-1~deb12u1",
-          "3.0.17-1~deb12u2",
-          "3.0.17-1~deb12u3",
-          "3.0.18-1~deb12u1",
-          "3.0.18-1~deb12u2",
-          "3.0.19-1~deb12u1",
-          "3.0.19-1~deb12u2",
-          "3.0.20-1~deb12u1",
-          "3.0.20-1~deb12u2",
-          "3.0.22-1~deb12u1",
-          "3.0.9-1"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-35189.json"
-        }
-      },
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:13",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=trixie"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.5.7-1~deb13u3"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.1-1+deb13u1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1",
-          "3.5.7-1~deb13u2"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-35189.json"
-        }
-      },
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:14",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=forky"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.6.5-1"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.5.1-1",
-          "3.5.10-1~deb13u1",
-          "3.5.2-1",
-          "3.5.3-1",
-          "3.5.4-1",
-          "3.5.4-1~deb13u1",
-          "3.5.4-1~deb13u2",
-          "3.5.5-1",
-          "3.5.5-1~deb13u1",
-          "3.5.5-1~deb13u2",
-          "3.5.6-1~deb13u1",
-          "3.5.6-1~deb13u2",
-          "3.5.7-1~deb13u1",
-          "3.5.7-1~deb13u2",
-          "3.5.7-1~deb13u3",
-          "3.5.9-1~deb13u1",
-          "3.6.0-1",
-          "3.6.0-2",
-          "3.6.0~~alpha1-1",
-          "3.6.0~~beta1-1",
-          "3.6.1-1",
-          "3.6.1-2",
-          "3.6.1-3",
-          "3.6.2-1",
-          "3.6.3-1",
-          "3.6.4-1"
-        ],
-        "ecosystem_specific": {
-          "urgency": "not yet assigned"
-        },
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/debian-cve-osv/DEBIAN-CVE-2026-35189.json"
-        }
-      }
-    ],
-    "schema_version": "1.9.2",
-    "severity": [
-      {
-        "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
-      }
-    ],
-    "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
-      "source_package": "Debian/openssl",
-      "distribution": "debian"
-    }
-  },
-  {
-    "id": "DLA-4795-1",
-    "summary": "openssl - security update",
-    "modified": "2026-11-20T01:28:32.731742069Z",
-    "published": "2026-09-25T00:00:00Z",
-    "upstream": [
-      "CVE-2026-42767",
-      "CVE-2026-54874",
-      "CVE-2026-63072",
-      "CVE-2026-63074",
-      "CVE-2026-63076",
-      "CVE-2026-75803",
-      "DEBIAN-CVE-2026-42767",
-      "DEBIAN-CVE-2026-54874",
-      "DEBIAN-CVE-2026-63072",
-      "DEBIAN-CVE-2026-63074",
-      "DEBIAN-CVE-2026-63076",
-      "DEBIAN-CVE-2026-75803"
-    ],
-    "affected": [
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Debian:12",
-          "purl": "pkg:deb/debian/openssl?arch=source&distro=bookworm"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "3.0.22-1~deb12u1"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "3.0.10-1",
-          "3.0.10-1~deb12u1",
-          "3.0.11-1",
-          "3.0.11-1~deb12u1",
-          "3.0.11-1~deb12u2",
-          "3.0.12-1",
-          "3.0.12-2",
-          "3.0.13-1~deb12u1",
-          "3.0.13-1~deb12u2",
-          "3.0.14-1~deb12u1",
-          "3.0.14-1~deb12u2",
-          "3.0.15-1~deb12u1",
-          "3.0.16-1~deb12u1",
-          "3.0.17-1~deb12u1",
-          "3.0.17-1~deb12u2",
-          "3.0.17-1~deb12u3",
-          "3.0.18-1~deb12u1",
-          "3.0.18-1~deb12u2",
-          "3.0.19-1~deb12u1",
-          "3.0.19-1~deb12u2",
-          "3.0.20-1~deb12u1",
-          "3.0.20-1~deb12u2",
-          "3.0.9-1"
-        ],
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/dla-osv/DLA-4795-1.json"
-        }
-      }
-    ],
-    "schema_version": "1.9.2",
-    "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
-      "source_package": "Debian/openssl",
-      "distribution": "debian"
-    }
-  },
-  {
-    "id": "DLA-4784-1",
-    "summary": "nginx - security update",
-    "modified": "2026-11-20T01:28:45.197325932Z",
-    "published": "2026-09-17T00:00:00Z",
-    "upstream": [
-      "CVE-2026-42533",
-      "CVE-2026-56434",
-      "CVE-2026-60005",
-      "DEBIAN-CVE-2026-42533",
-      "DEBIAN-CVE-2026-56434",
-      "DEBIAN-CVE-2026-60005"
-    ],
-    "affected": [
-      {
-        "package": {
-          "name": "nginx",
-          "ecosystem": "Debian:12",
-          "purl": "pkg:deb/debian/nginx?arch=source&distro=bookworm"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "1.22.1-9+deb12u10"
-              }
-            ]
-          }
-        ],
-        "versions": [
-          "1.22.1-9",
-          "1.22.1-9+deb12u1",
-          "1.22.1-9+deb12u2",
-          "1.22.1-9+deb12u3",
-          "1.22.1-9+deb12u4",
-          "1.22.1-9+deb12u5",
-          "1.22.1-9+deb12u6",
-          "1.22.1-9+deb12u7",
-          "1.22.1-9+deb12u8",
-          "1.22.1-9+deb12u9"
-        ],
-        "database_specific": {
-          "source": "https://storage.googleapis.com/debian-osv/dla-osv/DLA-4784-1.json"
-        }
-      }
-    ],
-    "schema_version": "1.9.2",
-    "_metadata": {
-      "fetched_at": "2026-12-09T17:36:20.718546+00:00",
-      "source_package": "Debian/nginx",
       "distribution": "debian"
     }
   }
