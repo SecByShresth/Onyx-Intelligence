@@ -1,5 +1,1324 @@
 [
   {
+    "id": "RLSA-2026:113908",
+    "summary": "Important: kernel security, bug fix, and enhancement update",
+    "details": "The kernel packages contain the Linux kernel, the core of any Linux operating system.\n\nSecurity Fix(es):\n\n* kernel: cpu: hotplug: Bound hotplug states sysfs output (CVE-2026-72066)\n\n* kernel: tpm: Make the TPM character devices non-seekable (CVE-2026-72135)\n\n* kernel: kernel: Denial of Service via integer underflow in rsassa_pkcs1_sign (CVE-2026-139706)\n\n* kernel: kernel: Denial of Service via invalid lock modes in DLM recovery (CVE-2026-139770)\n\n* kernel: kernel: Shared memory corruption via improper page pinning in VMware Paravirtual RDMA driver (CVE-2026-139597)\n\nBug Fix(es) and Enhancement(s):\n\n* execve() waits for a FUSE reply in do_close_on_exec() while holding exec_update_lock, and readlink() on /proc/PID links hangs (JIRA:Rocky Linux-327319)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
+    "modified": "2026-12-15T18:30:02.630816244Z",
+    "published": "2026-12-15T18:11:52.620108Z",
+    "upstream": [
+      "CVE-2026-139597",
+      "CVE-2026-139706",
+      "CVE-2026-139770",
+      "CVE-2026-72066",
+      "CVE-2026-72135"
+    ],
+    "database_specific": {
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:113908"
+    },
+    "references": [
+      {
+        "type": "ADVISORY",
+        "url": "https://errata.rockylinux.org/RLSA-2026:113908"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2516282"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2516521"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2586872"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2587071"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2587324"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://access.redhat.com/errata/RHSA-2026:113908"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "name": "bpftool",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/bpftool?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "bpftool-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/bpftool-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-core",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-core?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-core",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-core?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-devel",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-devel?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debuginfo-common-aarch64",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debuginfo-common-aarch64?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-modules",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-modules?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-modules-extra",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-modules-extra?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-devel",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-devel?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-modules",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-modules?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-modules-extra",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-modules-extra?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-tools",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-tools?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-tools-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-tools-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-tools-libs",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-tools-libs?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-tools-libs-devel",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-tools-libs-devel?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "PowerTools"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "perf",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/perf?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "perf-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/perf-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "python3-perf",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/python3-perf?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "python3-perf-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/python3-perf-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "bpftool",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/bpftool?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "bpftool-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/bpftool-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-core",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-core?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-core",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-core?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-devel",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-devel?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debuginfo-common-x86_64",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debuginfo-common-x86_64?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-modules",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-modules?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-debug-modules-extra",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-debug-modules-extra?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-devel",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-devel?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-modules",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-modules?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-modules-extra",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-modules-extra?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-tools",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-tools?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-tools-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-tools-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-tools-libs",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-tools-libs?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-tools-libs-devel",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-tools-libs-devel?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "PowerTools"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "perf",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/perf?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "perf-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/perf-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "python3-perf",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/python3-perf?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "python3-perf-debuginfo",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/python3-perf-debuginfo?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-abi-stablelists",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-abi-stablelists?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      },
+      {
+        "package": {
+          "name": "kernel-doc",
+          "ecosystem": "Rocky Linux:8",
+          "purl": "pkg:rpm/rocky-linux/kernel-doc?distro=rocky-linux-8&epoch=0"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0:4.18.0-553.198.1.el8_10"
+              }
+            ],
+            "database_specific": {
+              "yum_repository": "BaseOS"
+            }
+          }
+        ],
+        "database_specific": {
+          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:113908.json"
+        }
+      }
+    ],
+    "schema_version": "1.9.3",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+      }
+    ],
+    "credits": [
+      {
+        "name": "Rocky Enterprise Software Foundation"
+      },
+      {
+        "name": "Red Hat"
+      }
+    ],
+    "_metadata": {
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
+      "source_package": "Rocky Linux/kernel",
+      "distribution": "rocky"
+    }
+  },
+  {
     "id": "RLSA-2026:113789",
     "summary": "Important: kernel security, bug fix, and enhancement update",
     "details": "The kernel packages contain the Linux kernel, the core of any Linux operating system.\n\nSecurity Fix(es):\n\n* kernel: bpf: Free reuseport cBPF prog after RCU grace period (CVE-2026-52910)\n\n* kernel: net: mana: Validate the packet length reported by the NIC (CVE-2026-72065)\n\n* kernel: tpm: Make the TPM character devices non-seekable (CVE-2026-72135)\n\n* kernel: net/sched: act_pedit: fix TOCTOU heap OOB write in tc offload (CVE-2026-72338)\n\n* kernel: ALSA: bcd2000: clear the URB pointers on disconnect (CVE-2026-80971)\n\n* kernel: ext4: fix out-of-bounds read in ext4_read_inline_dir() (CVE-2026-89786)\n\n* kernel: tracing: Take trace_array reference when opening options file (CVE-2026-90013)\n\n* kernel: nvmet-tcp: reject unsolicited H2CData PDUs (CVE-2026-89968)\n\n* kernel: media: cec: disable delayed work before freeing an interrupted transmit (CVE-2026-89899)\n\n* kernel: net: gso: limit recursive IP-in-IP segmentation (CVE-2026-98853)\n\n* kernel: kernel: Denial of Service via premature connection tracking expiration on TCP RST packets (CVE-2026-99283)\n\n* kernel: kernel: Denial of Service via use-after-free in nfsd (CVE-2026-99310)\n\n* kernel: kernel: Denial of Service via oversized SUNRPC GSS proxy token (CVE-2026-99355)\n\n* kernel: kernel: Denial of Service via concurrent session slot replays in nfsd (CVE-2026-99366)\n\n* kernel: kernel: sunrpc: Authentication bypass via integer underflow in deferred RPC handling (CVE-2026-99357)\n\n* kernel: kernel: xfs: Denial of Service via invalid pNFS LAYOUTCOMMIT range (CVE-2026-99679)\n\n* kernel: kernel: XFS: information disclosure via improper pNFS layout range validation (CVE-2026-99677)\n\n* kernel: kernel: Denial of service via integer overflow in iSCSI TCP subsystem (CVE-2026-99935)\n\n* kernel: kernel: mana: Denial of Service via unhandled throttled event notifications (CVE-2026-139795)\n\n* kernel: kernel: Denial of Service via improper authentication message handling in NVMe target (CVE-2026-139155)\n\n* kernel: kernel: Denial of Service via undersized NVMe target authentication payload (CVE-2026-139401)\n\n* kernel: kernel: Information disclosure via unencrypted RPC transport assignment (CVE-2026-143099)\n\n* kernel: kernel: Data corruption in dm-thin via race condition during discard operations (CVE-2026-143010)\n\n* kernel: kernel: Authentication bypass in NVMe target via host key update failure (CVE-2026-143286)\n\n* kernel: kernel: Denial of Service via race condition in RDMA disconnect handling (CVE-2026-143156)\n\n* kernel: kernel: Denial of service via improper TLS record buffer handling in nvmet-tcp (CVE-2026-143287)\n\n* kernel: kernel: Denial of Service via out-of-bounds memory access in w83792d driver (CVE-2026-143587)\n\n* kernel: kernel: Data corruption via unrevoked pNFS file layouts during XFS extent swapping (CVE-2026-143527)\n\n* kernel: kernel: memory corruption via out-of-bounds page table entry access (CVE-2026-143568)\n\n* kernel: kernel: Data corruption in XFS via race condition during extent swapping (CVE-2026-143526)\n\nBug Fix(es) and Enhancement(s):\n\n* Fix reflink bugs in xfs (JIRA:Rocky Linux-304822)\n\n* Suspend/resume fails if thinkpad_acpi module is loaded  [rhel-9.9.z] (JIRA:Rocky Linux-321072)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
@@ -38,9 +1357,9 @@
       "CVE-2026-99935"
     ],
     "database_specific": {
-      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:113789"
+      "source_advisory": "RHSA-2026:113789",
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -5208,7 +6527,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -5256,9 +6575,9 @@
       "CVE-2026-99915"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:113742",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:113742"
     },
     "references": [
       {
@@ -8344,7 +9663,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -13458,7 +14777,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -13492,9 +14811,9 @@
       "CVE-2026-99935"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:113721",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:113721"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -14852,7 +16171,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -16339,7 +17658,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -19719,7 +21038,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -19746,9 +21065,9 @@
       "CVE-2026-95692"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:111466",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:111466"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -20328,7 +21647,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/openssl",
       "distribution": "rocky"
     }
@@ -20344,9 +21663,9 @@
       "CVE-2026-84243"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:110775",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:110775"
     },
     "references": [
       {
@@ -50180,7 +51499,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -51205,7 +52524,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/openssl",
       "distribution": "rocky"
     }
@@ -74895,7 +76214,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -74911,9 +76230,9 @@
       "CVE-2026-84243"
     ],
     "database_specific": {
+      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:110773",
-      "license": "CC-BY-4.0"
+      "source_advisory": "RHSA-2026:110773"
     },
     "references": [
       {
@@ -87015,7 +88334,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -92299,7 +93618,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -97393,7 +98712,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -97408,9 +98727,9 @@
       "CVE-2026-82049"
     ],
     "database_specific": {
-      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:109345"
+      "source_advisory": "RHSA-2026:109345",
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -98614,7 +99933,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/python3",
       "distribution": "rocky"
     }
@@ -101986,7 +103305,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -102001,9 +103320,9 @@
       "CVE-2026-103995"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:107640",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:107640"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -102999,7 +104318,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/python3",
       "distribution": "rocky"
     }
@@ -104303,7 +105622,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -104354,9 +105673,9 @@
       "CVE-2026-99707"
     ],
     "database_specific": {
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_advisory": "RHSA-2026:105695",
-      "license": "CC-BY-4.0"
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -109708,7 +111027,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -114972,7 +116291,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -116193,7 +117512,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/python3",
       "distribution": "rocky"
     }
@@ -121402,7 +122721,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -126807,7 +128126,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -128221,7 +129540,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -128237,9 +129556,9 @@
       "CVE-2026-97991"
     ],
     "database_specific": {
+      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:104088",
-      "license": "CC-BY-4.0"
+      "source_advisory": "RHSA-2026:104088"
     },
     "references": [
       {
@@ -133295,7 +134614,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -134609,7 +135928,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -139864,7 +141183,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -139881,9 +141200,9 @@
       "CVE-2026-75806"
     ],
     "database_specific": {
+      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:103486",
-      "license": "CC-BY-4.0"
+      "source_advisory": "RHSA-2026:103486"
     },
     "references": [
       {
@@ -140419,7 +141738,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/openssl",
       "distribution": "rocky"
     }
@@ -140440,9 +141759,9 @@
       "CVE-2026-99284"
     ],
     "database_specific": {
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_advisory": "RHSA-2026:93436",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -141748,7 +143067,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -141772,9 +143091,9 @@
       "CVE-2026-99661"
     ],
     "database_specific": {
-      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:102590"
+      "source_advisory": "RHSA-2026:102590",
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -146862,7 +148181,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -146889,9 +148208,9 @@
       "CVE-2026-99661"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:102218",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:102218"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -148221,7 +149540,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -148255,9 +149574,9 @@
       "CVE-2026-99661"
     ],
     "database_specific": {
+      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:102253",
-      "license": "CC-BY-4.0"
+      "source_advisory": "RHSA-2026:102253"
     },
     "references": [
       {
@@ -153541,7 +154860,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -154200,7 +155519,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/curl",
       "distribution": "rocky"
     }
@@ -154236,9 +155555,9 @@
       "CVE-2026-99283"
     ],
     "database_specific": {
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_advisory": "RHSA-2026:100661",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -159530,7 +160849,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -160513,7 +161832,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/curl",
       "distribution": "rocky"
     }
@@ -162305,7 +163624,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/nginx",
       "distribution": "rocky"
     }
@@ -162941,7 +164260,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/curl",
       "distribution": "rocky"
     }
@@ -163901,7 +165220,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/nginx",
       "distribution": "rocky"
     }
@@ -163920,9 +165239,9 @@
       "CVE-2026-123634"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:100748",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:100748"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -164856,7 +166175,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/nginx",
       "distribution": "rocky"
     }
@@ -164883,9 +166202,9 @@
       "CVE-2026-98232"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:100662",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:100662"
     },
     "references": [
       {
@@ -167515,7 +168834,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -168366,7 +169685,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/nginx",
       "distribution": "rocky"
     }
@@ -168393,9 +169712,9 @@
       "CVE-2026-99064"
     ],
     "database_specific": {
+      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:100730",
-      "license": "CC-BY-4.0"
+      "source_advisory": "RHSA-2026:100730"
     },
     "references": [
       {
@@ -169725,7 +171044,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -169756,9 +171075,9 @@
       "CVE-2026-99153"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:99133",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:99133"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -175030,7 +176349,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -198928,7 +200247,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -198954,9 +200273,9 @@
       "CVE-2026-84784"
     ],
     "database_specific": {
+      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:98588",
-      "license": "CC-BY-4.0"
+      "source_advisory": "RHSA-2026:98588"
     },
     "references": [
       {
@@ -199762,7 +201081,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/openssl",
       "distribution": "rocky"
     }
@@ -200775,7 +202094,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/python3",
       "distribution": "rocky"
     }
@@ -202547,7 +203866,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/nginx",
       "distribution": "rocky"
     }
@@ -207756,7 +209075,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -231451,7 +232770,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -232415,7 +233734,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/openssl",
       "distribution": "rocky"
     }
@@ -233641,7 +234960,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/python3",
       "distribution": "rocky"
     }
@@ -235413,7 +236732,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/nginx",
       "distribution": "rocky"
     }
@@ -237200,7 +238519,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/nginx",
       "distribution": "rocky"
     }
@@ -242459,7 +243778,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -243803,7 +245122,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -243925,7 +245244,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -244137,7 +245456,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/nginx",
       "distribution": "rocky"
     }
@@ -244214,7 +245533,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/curl",
       "distribution": "rocky"
     }
@@ -244306,7 +245625,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -244328,9 +245647,9 @@
       "CVE-2026-98974"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:95367",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:95367"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -244418,7 +245737,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -244570,7 +245889,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -244588,9 +245907,9 @@
       "CVE-2026-95818"
     ],
     "database_specific": {
+      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:95618",
-      "license": "CC-BY-4.0"
+      "source_advisory": "RHSA-2026:95618"
     },
     "references": [
       {
@@ -244662,7 +245981,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -244764,7 +246083,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -244841,7 +246160,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -244923,7 +246242,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -245071,7 +246390,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -245103,9 +246422,9 @@
       "CVE-2026-98725"
     ],
     "database_specific": {
-      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:93412"
+      "source_advisory": "RHSA-2026:93412",
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -245229,7 +246548,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -245306,7 +246625,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -245383,7 +246702,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/curl",
       "distribution": "rocky"
     }
@@ -245412,9 +246731,9 @@
       "CVE-2026-98320"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:90365",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:90365"
     },
     "references": [
       {
@@ -245530,7 +246849,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -245548,9 +246867,9 @@
       "CVE-2026-98222"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:92209",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:92209"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -245622,7 +246941,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -245714,7 +247033,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -245811,7 +247130,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/curl",
       "distribution": "rocky"
     }
@@ -245841,9 +247160,9 @@
       "CVE-2026-93262"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:91565",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:91565"
     },
     "references": [
       {
@@ -245963,7 +247282,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -245992,9 +247311,9 @@
       "CVE-2026-98320"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:90365",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:90365"
     },
     "references": [
       {
@@ -246110,7 +247429,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -246125,9 +247444,9 @@
       "CVE-2026-74515"
     ],
     "database_specific": {
-      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:89816"
+      "source_advisory": "RHSA-2026:89816",
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -246187,7 +247506,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -246214,9 +247533,9 @@
       "CVE-2026-99999"
     ],
     "database_specific": {
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_advisory": "RHSA-2026:89083",
-      "license": "CC-BY-4.0"
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -246324,7 +247643,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -246356,9 +247675,9 @@
       "CVE-2026-97493"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:88477",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:88477"
     },
     "references": [
       {
@@ -246486,7 +247805,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -246508,9 +247827,9 @@
       "CVE-2026-80536"
     ],
     "database_specific": {
-      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:87805"
+      "source_advisory": "RHSA-2026:87805",
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -246598,7 +247917,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -246705,7 +248024,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -246852,7 +248171,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -246883,9 +248202,9 @@
       "CVE-2026-98260"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:85321",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:85321"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -247009,7 +248328,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -247032,9 +248351,9 @@
       "CVE-2026-98320"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:85773",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:85773"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -247126,7 +248445,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -247213,7 +248532,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/python3",
       "distribution": "rocky"
     }
@@ -247231,9 +248550,9 @@
       "CVE-2026-8674"
     ],
     "database_specific": {
+      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:84753",
-      "license": "CC-BY-4.0"
+      "source_advisory": "RHSA-2026:84753"
     },
     "references": [
       {
@@ -247305,7 +248624,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -247339,9 +248658,9 @@
       "CVE-2026-93228"
     ],
     "database_specific": {
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_advisory": "RHSA-2026:83207",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -247477,7 +248796,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -247639,7 +248958,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -247756,7 +249075,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -247779,9 +249098,9 @@
       "CVE-2026-89811"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:82807",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:82807"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -247873,7 +249192,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -247970,7 +249289,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/curl",
       "distribution": "rocky"
     }
@@ -247995,9 +249314,9 @@
       "CVE-2026-89970"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:81406",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:81406"
     },
     "references": [
       {
@@ -248097,7 +249416,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -248124,9 +249443,9 @@
       "CVE-2026-89970"
     ],
     "database_specific": {
-      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:81552"
+      "source_advisory": "RHSA-2026:81552",
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -248234,7 +249553,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -248326,7 +249645,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -248342,9 +249661,9 @@
       "CVE-2026-8924"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:80511",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:80511"
     },
     "references": [
       {
@@ -248408,7 +249727,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/curl",
       "distribution": "rocky"
     }
@@ -248426,9 +249745,9 @@
       "CVE-2026-6791"
     ],
     "database_specific": {
+      "source_advisory": "RHSA-2026:76781",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:76781"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "references": [
       {
@@ -248500,7 +249819,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -248520,9 +249839,9 @@
       "CVE-2026-80489"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:79281",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:79281"
     },
     "references": [
       {
@@ -248602,7 +249921,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/glibc",
       "distribution": "rocky"
     }
@@ -248754,7 +250073,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -248782,9 +250101,9 @@
       "CVE-2026-89690"
     ],
     "database_specific": {
-      "source_advisory": "RHSA-2026:77689",
       "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_advisory": "RHSA-2026:77689"
     },
     "references": [
       {
@@ -248896,7 +250215,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
       "distribution": "rocky"
     }
@@ -248973,7 +250292,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/openssl",
       "distribution": "rocky"
     }
@@ -248990,9 +250309,9 @@
       "CVE-2026-89530"
     ],
     "database_specific": {
-      "license": "CC-BY-4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:77498"
+      "source_advisory": "RHSA-2026:77498",
+      "license": "CC-BY-4.0"
     },
     "references": [
       {
@@ -249060,85 +250379,8 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
+      "fetched_at": "2026-12-15T23:59:46.160084+00:00",
       "source_package": "Rocky Linux/kernel",
-      "distribution": "rocky"
-    }
-  },
-  {
-    "id": "RLSA-2026:76918",
-    "summary": "Important: openssl security update",
-    "details": "OpenSSL is a toolkit that implements the Secure Sockets Layer (SSL) and Transport Layer Security (TLS) protocols, as well as a full-strength general-purpose cryptography library.\n\nSecurity Fix(es):\n\n* openssl: compat-openssl: DTLS Retransmits Handshake Messages From a Stale Buffer Offset (CVE-2026-84782)\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.",
-    "modified": "2026-10-08T18:45:02.077539025Z",
-    "published": "2026-10-08T18:10:21.033468Z",
-    "upstream": [
-      "CVE-2026-84782"
-    ],
-    "database_specific": {
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_advisory": "RHSA-2026:76918",
-      "license": "CC-BY-4.0"
-    },
-    "references": [
-      {
-        "type": "ADVISORY",
-        "url": "https://errata.rockylinux.org/RLSA-2026:76918"
-      },
-      {
-        "type": "REPORT",
-        "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2537080"
-      },
-      {
-        "type": "ADVISORY",
-        "url": "https://access.redhat.com/errata/RHSA-2026:76918"
-      }
-    ],
-    "affected": [
-      {
-        "package": {
-          "name": "openssl",
-          "ecosystem": "Rocky Linux:10",
-          "purl": "pkg:rpm/rocky-linux/openssl?distro=rocky-linux-10&epoch=1"
-        },
-        "ranges": [
-          {
-            "type": "ECOSYSTEM",
-            "events": [
-              {
-                "introduced": "0"
-              },
-              {
-                "fixed": "1:3.5.8-2.el10_2"
-              }
-            ],
-            "database_specific": {
-              "yum_repository": "BaseOS"
-            }
-          }
-        ],
-        "database_specific": {
-          "source": "https://storage.googleapis.com/resf-osv-data/RLSA-2026:76918.json"
-        }
-      }
-    ],
-    "schema_version": "1.9.0",
-    "severity": [
-      {
-        "type": "CVSS_V3",
-        "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H"
-      }
-    ],
-    "credits": [
-      {
-        "name": "Rocky Enterprise Software Foundation"
-      },
-      {
-        "name": "Red Hat"
-      }
-    ],
-    "_metadata": {
-      "fetched_at": "2026-12-14T20:23:03.502310+00:00",
-      "source_package": "Rocky Linux/openssl",
       "distribution": "rocky"
     }
   }
