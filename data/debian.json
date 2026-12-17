@@ -2,7 +2,7 @@
   {
     "id": "DEBIAN-CVE-2026-141138",
     "details": "When NGINX Plus or NGINX Open Source is configured to serve files with the ngx_http_mp4_module module using the mp4 directive, a specially crafted MP4 file requested with a start or end argument can cause a worker process to write up to 8 bytes past the end of a heap-allocated buffer. The crafted file makes NGINX reload the buffer while it is still in use, after which a length field is misread, and an 8-byte value is written where only 4 bytes fit. Four of the overflowing bytes are always zero, and the remaining bytes are partially controlled by the request.  Impact: Traffic is disrupted while the NGINX worker process restarts. This vulnerability allows a local, authenticated attacker to cause a denial-of-service (DoS) or perform up to a 4-byte limited memory overwrite on the NGINX system. There is no control plane exposure; this is a data plane issue only.  Note: The ngx_http_mp4_module module is not included by default and must be explicitly enabled for NGINX Open Source edition. The ngx_http_mp4_module module is included in NGINX Plus.     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-12-10T14:00:07.979562748Z",
+    "modified": "2026-12-16T17:00:11.585081526Z",
     "published": "2026-12-09T15:56:15.203Z",
     "upstream": [
       "CVE-2026-141138"
@@ -95,7 +95,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -174,7 +175,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -195,6 +197,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "1.30.6-8"
               }
             ]
           }
@@ -259,7 +264,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -267,7 +272,7 @@
   {
     "id": "DEBIAN-CVE-2026-141135",
     "details": "This issue affects NGINX Plus and NGINX Open Source configurations that serve HTTP/3 over QUIC and enable Online Certificate Status Protocol (OCSP) stapling (ssl_stapling) or client-certificate OCSP validation (ssl_ocsp). When the Transport Layer Security (TLS) handshake requires an OCSP lookup, NGINX allocates an additional connection to contact the OCSP responder. However, the main QUIC connection is marked as eligible for reclamation immediately after it is created. If the worker is running low on available connection slots, allocating the OCSP connection may cause the ngx_drain_connections() function to free the main QUIC connection while the handshake is still in progress. The handshake code then accesses the freed connection, resulting in a use-after-free condition in the worker process.  Impact: A remote, unauthenticated attacker could leverage this vulnerability to restart the NGINX worker process. There is no control plane exposure; this is a data plane issue only.    Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-12-10T14:00:08.039585026Z",
+    "modified": "2026-12-16T17:00:11.573861302Z",
     "published": "2026-12-09T15:56:14.950Z",
     "upstream": [
       "CVE-2026-141135"
@@ -360,7 +365,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -439,7 +445,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -460,6 +467,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "1.30.6-8"
               }
             ]
           }
@@ -524,7 +534,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -532,7 +542,7 @@
   {
     "id": "DEBIAN-CVE-2026-141133",
     "details": "When NGINX Plus or NGINX Open Source has the root or alias directives built from a variable that contains a null character, NGINX copies the resulting path with a routine that stops at the null while preserving the original length, leaving the remainder of the path buffer uninitialized but counted as part of the path. If $document_root is then exposed to the client, uninitialized worker process memory is disclosed.  Impact: A remote unauthenticated attacker could leverage this vulnerability to disclose uninitialized worker process memory. There is no control plane exposure; this is a data plane issue only.  Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-12-10T14:00:07.967170798Z",
+    "modified": "2026-12-16T17:00:11.617811770Z",
     "published": "2026-12-09T15:56:14.703Z",
     "upstream": [
       "CVE-2026-141133"
@@ -625,7 +635,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -704,7 +715,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -725,6 +737,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "1.30.6-8"
               }
             ]
           }
@@ -789,7 +804,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -797,7 +812,7 @@
   {
     "id": "DEBIAN-CVE-2026-141132",
     "details": "This issue affects NGINX Plus or NGINX Open Source configurations that use the underscores_in_headers directive with proxying to FastCGI, uWsgi, or SCGI backends. With this configuration, a specially crafted request can result in memory buffer overflow. This vulnerability may allow a remote, unauthenticated attacker to cause the NGINX worker process to restart.  Impact: This vulnerability may allow a remote, unauthenticated attacker to cause the NGINX worker process to restart. There is no control plane exposure; this is a data plane issue only.     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-12-10T14:00:08.035573298Z",
+    "modified": "2026-12-16T17:00:12.785777305Z",
     "published": "2026-12-09T15:56:14.467Z",
     "upstream": [
       "CVE-2026-141132"
@@ -890,7 +905,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -969,7 +985,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -990,6 +1007,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "1.30.6-8"
               }
             ]
           }
@@ -1054,7 +1074,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1062,7 +1082,7 @@
   {
     "id": "DEBIAN-CVE-2026-141128",
     "details": "Description   NGINX Plus and NGINX Open Source have a vulnerability when configured with Transport Layer Security (TLS). During a TLS session, SSL_read() may need to write data, notably when processing TLS 1.3 post-handshake messages such as a client-initiated KeyUpdate that requires a server response. If the socket send buffer is full, SSL_read() returns SSL_ERROR_WANT_WRITE. NGINX then saves and substitutes the connection write handler. If the deferred write remains pending while the request finishes and the connection transitions to HTTP keepalive, NGINX may replace the handler and repurpose the connection data pointer for keepalive processing. When NGINX later restores and invokes the previously saved stale write handler, it may be called with a connection data pointer of an unexpected type. This vulnerability may allow a remote unauthenticated attacker to cause the NGINX worker process to restart.    Impact   This vulnerability may allow an   unauthenticated attacker to restart the NGINX worker process. There is no control plane exposure; this is a data plane issue only.       Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-12-10T14:00:10.558852372Z",
+    "modified": "2026-12-16T17:00:12.821214694Z",
     "published": "2026-12-09T15:56:14.033Z",
     "upstream": [
       "CVE-2026-141128"
@@ -1155,7 +1175,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -1234,7 +1255,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -1255,6 +1277,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "1.30.6-8"
               }
             ]
           }
@@ -1319,7 +1344,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -1327,7 +1352,7 @@
   {
     "id": "DEBIAN-CVE-2026-137663",
     "details": "Description  NGINX Plus or NGINX Open Source has a vulnerability when it is configured with a feature that issues subrequests (such as SSI, mirror, auth_request, or addition). A subrequest created while the request body is being discarded inherits the body-discard state. When that subrequest is finalized, it discards the body a second time and decrements the request reference count twice freeing the request while it is still in use. This vulnerability may allow a remote, unauthenticated attacker to cause a use-after-free condition and restart the NGINX worker process.  Impact This vulnerability may allow an unauthenticated attacker to restart the NGINX worker process. There is no control plane exposure; this is a data plane issue only.       Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "modified": "2026-12-10T14:00:09.815394049Z",
+    "modified": "2026-12-16T17:00:11.088424597Z",
     "published": "2026-12-09T15:56:13.810Z",
     "upstream": [
       "CVE-2026-137663"
@@ -1420,7 +1445,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -1499,7 +1525,8 @@
           "1.30.6-4",
           "1.30.6-5",
           "1.30.6-6",
-          "1.30.6-7"
+          "1.30.6-7",
+          "1.30.6-8"
         ],
         "ecosystem_specific": {
           "urgency": "not yet assigned"
@@ -1520,6 +1547,9 @@
             "events": [
               {
                 "introduced": "0"
+              },
+              {
+                "fixed": "1.30.6-8"
               }
             ]
           }
@@ -1584,7 +1614,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -2065,7 +2095,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -2199,7 +2229,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -2333,7 +2363,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -2591,7 +2621,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -2854,7 +2884,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -3112,7 +3142,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -3593,7 +3623,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -3851,7 +3881,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -4332,7 +4362,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -4590,7 +4620,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -4724,7 +4754,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -4858,7 +4888,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -5116,7 +5146,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -5374,7 +5404,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -5508,7 +5538,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -5766,7 +5796,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -6024,7 +6054,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -6505,7 +6535,7 @@
     ],
     "schema_version": "1.9.3",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -6588,7 +6618,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -6643,7 +6673,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -6698,7 +6728,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -6782,7 +6812,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -7031,7 +7061,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -7227,7 +7257,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -7355,7 +7385,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -7532,7 +7562,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -7606,7 +7636,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -7676,7 +7706,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -7849,7 +7879,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -8022,7 +8052,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -8195,7 +8225,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -8368,7 +8398,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -8541,7 +8571,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -8675,7 +8705,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -8809,7 +8839,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -8982,7 +9012,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -9155,7 +9185,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -9428,7 +9458,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -9677,7 +9707,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -9805,7 +9835,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -10078,7 +10108,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -10206,7 +10236,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -10334,7 +10364,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -10462,7 +10492,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -10711,7 +10741,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -10839,7 +10869,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -10967,7 +10997,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -11095,7 +11125,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -11223,7 +11253,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -11472,7 +11502,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -11549,7 +11579,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -11610,7 +11640,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -12086,7 +12116,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12219,7 +12249,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -12693,7 +12723,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -13167,7 +13197,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -13641,7 +13671,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -14115,7 +14145,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -14368,7 +14398,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -14621,7 +14651,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -15095,7 +15125,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -15569,7 +15599,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16041,7 +16071,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16294,7 +16324,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16547,7 +16577,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16678,7 +16708,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -16809,7 +16839,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17283,7 +17313,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -17542,7 +17572,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18022,7 +18052,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18153,7 +18183,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18284,7 +18314,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18413,7 +18443,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -18887,7 +18917,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -19359,7 +19389,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -19488,7 +19518,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -19656,7 +19686,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -19785,7 +19815,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -19953,7 +19983,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -20121,7 +20151,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/nginx",
       "distribution": "debian"
     }
@@ -20293,7 +20323,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -20349,7 +20379,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/curl",
       "distribution": "debian"
     }
@@ -20545,7 +20575,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -20741,7 +20771,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/docker.io",
       "distribution": "debian"
     }
@@ -20822,7 +20852,7 @@
     ],
     "schema_version": "1.9.2",
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -20947,7 +20977,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -21124,7 +21154,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -21301,7 +21331,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -21478,7 +21508,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -21655,7 +21685,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -21780,7 +21810,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -21905,7 +21935,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -22030,7 +22060,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
@@ -22155,7 +22185,7 @@
       }
     ],
     "_metadata": {
-      "fetched_at": "2026-12-16T15:02:04.844488+00:00",
+      "fetched_at": "2026-12-17T10:45:01.339792+00:00",
       "source_package": "Debian/openssl",
       "distribution": "debian"
     }
